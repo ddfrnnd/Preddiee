@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f8fa;
+  --foreground: #0b1226;
+  --surface: #ffffff;
+  --brand: #162456;
+  --brand-hover: #24366e;
+  --brand-deep: #0c1740;
+  --brand-mid: #384d8b;
+  --brand-soft: #f0f3fb;
+  --brand-tint: #e0e6f6;
+  --ink-secondary: #4a5572;
+  --ink-muted: #64708f;
+  --status-emerald: #0f8a62;
+  --status-emerald-surface: #d1fae5;
+  --status-emerald-text: #065f46;
+  --status-amber: #c97a16;
+  --status-amber-surface: #fef9c3;
+  --status-amber-text: #854d0e;
+  --status-crimson: #d43f58;
+  --status-crimson-surface: #ffe4e6;
+  --status-crimson-text: #9f1239;
+  --status-sky: #0284c7;
+  --border-subtle: rgba(22, 36, 86, 0.08);
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-expo: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-mid: var(--brand-mid);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-tint: var(--brand-tint);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  caret-color: var(--brand);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: #162456;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #162456;
+  outline-offset: 2px;
+}
+
+/* Subtle themed scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f6f8fa;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(22, 36, 86, 0.2);
+  border-radius: 999px;
+  border: 2px solid #f6f8fa;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(22, 36, 86, 0.38);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes preddie-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-preddie-marquee {
+  animation: preddie-marquee 38s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .animate-preddie-marquee:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes preddie-sky-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes preddie-cloud-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-preddie-sky-far {
+  animation: preddie-sky-drift 58s linear infinite;
+}
+
+.animate-preddie-sky-near {
+  animation: preddie-sky-drift 34s linear infinite;
+}
+
+.animate-preddie-sky-far-card {
+  animation: preddie-sky-drift 46s linear infinite;
+}
+
+.animate-preddie-sky-near-card {
+  animation: preddie-sky-drift 28s linear infinite;
+}
+
+.animate-preddie-cloud-float {
+  animation: preddie-cloud-float 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-preddie-marquee,
+  .animate-preddie-sky-far,
+  .animate-preddie-sky-near,
+  .animate-preddie-sky-far-card,
+  .animate-preddie-sky-near-card,
+  .animate-preddie-cloud-float {
+    animation: none;
+  }
+}
