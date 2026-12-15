@@ -23,8 +23,8 @@ export default function Home() {
         <Hero />
         <LogoMarquee />
         <FeatureBento />
-        <ImplementationSteps />
         <InteractiveWorkspace />
+        <ImplementationSteps />
         <ImpactMetrics />
         <ComparisonTrust />
         <IntegrationsMatrix />

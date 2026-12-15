@@ -1,17 +1,11 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "motion/react";
-import { ArrowUpRight, CheckCircle2, Mail } from "lucide-react";
-import Magnet from "@/components/Magnet";
+import { useEffect, useState, type FormEvent } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion } from "motion/react";
+import { Check, CheckCircle2, Copy, Mail } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
-import { AnimatedSkyBackdrop } from "@/components/visuals/animated-sky-backdrop";
+import { ActionButton } from "@/components/ui/action-button";
 
 interface FormErrors {
   name?: string;
@@ -20,29 +14,30 @@ interface FormErrors {
 }
 
 export function ClosingCta() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const prefersReduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 24,
-    mass: 0.35,
-  });
-  const skyY = useTransform(
-    smoothProgress,
-    [0, 1],
-    prefersReduced ? [0, 0] : [-65, 65]
-  );
-
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
-  const [scope, setScope] = useState("HRIS + Prediksi AI (Paket lengkap & custom)");
+  const [scope, setScope] = useState(
+    "HRIS + Prediksi AI (Paket lengkap & custom)"
+  );
   const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
+
+  useEffect(() => {
+    const onSelectPlan = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      if (typeof detail === "string" && detail) {
+        setScope(detail);
+        setSubmitted(false);
+        setCopyError(false);
+      }
+    };
+    window.addEventListener("preddiee:select-plan", onSelectPlan);
+    return () =>
+      window.removeEventListener("preddiee:select-plan", onSelectPlan);
+  }, []);
 
   const clearFieldError = (field: keyof FormErrors) => {
     setErrors((prev) => {
@@ -80,227 +75,342 @@ export function ClosingCta() {
     }
 
     setErrors({});
+    setCopied(false);
+    setCopyError(false);
     setSubmitted(true);
   };
 
+  const summaryText = `Halo tim Preddiee,\n\nSaya ingin menjadwalkan sesi demo dengan rincian berikut:\n- Nama: ${name.trim()}\n- Email kerja: ${email.trim()}\n- Perusahaan/Instansi: ${company.trim()}\n- Paket diminati: ${scope}\n\nTerima kasih.`;
+
+  const fullSummaryText = `Tujuan: demo@preddiee.id\nSubjek: Permintaan demo Preddiee — ${company.trim()}\n\n${summaryText}`;
+
   const mailtoHref = `mailto:demo@preddiee.id?subject=${encodeURIComponent(
     `Permintaan demo Preddiee — ${company.trim()}`
-  )}&body=${encodeURIComponent(
-    `Halo tim Preddiee,\n\nSaya ingin menjadwalkan sesi demo dengan rincian berikut:\n- Nama: ${name.trim()}\n- Email kerja: ${email.trim()}\n- Perusahaan/Instansi: ${company.trim()}\n- Paket diminati: ${scope}\n\nTerima kasih.`
-  )}`;
+  )}&body=${encodeURIComponent(summaryText)}`;
+
+  const handleCopySummary = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Clipboard unavailable");
+      }
+      await navigator.clipboard.writeText(fullSummaryText);
+      setCopyError(false);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      setCopied(false);
+      setCopyError(true);
+    }
+  };
+
+  const fieldBaseClass =
+    "h-11 w-full rounded-[6px] border border-brand/[0.15] bg-[#F5F7FA] px-3.5 text-[14px] text-foreground placeholder:text-ink-muted/75 transition-[border-color,background-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:border-brand focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-brand/20 aria-[invalid=true]:border-[#C63951] aria-[invalid=true]:bg-[#FDECEF]/50";
 
   return (
     <section
-      ref={sectionRef}
       id="kontak-demo"
-      className="relative isolate scroll-mt-24 overflow-hidden py-24 sm:py-32"
+      className="relative isolate scroll-mt-[72px] overflow-hidden bg-[#0B162C] py-20 sm:py-24"
     >
-      <motion.div
-        style={{ y: skyY }}
-        className="pointer-events-none absolute -inset-x-0 -inset-y-16 z-0 will-change-transform"
+      {/* Monetrax Architectural Dark Glass Facade Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
       >
-        <AnimatedSkyBackdrop variant="cta" />
-      </motion.div>
+        <Image
+          src="/images/cta-architecture.jpg"
+          alt=""
+          fill
+          unoptimized
+          className="object-cover object-center opacity-45 select-none"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(11,22,44,0.72) 0%, rgba(11,22,44,0.62) 50%, rgba(11,22,44,0.92) 100%)",
+          }}
+        />
+      </div>
 
       <div className="relative z-10 mx-auto max-w-[920px] px-4 sm:px-6">
         <ScrollReveal
-          variant="blur-rise"
-          className="mx-auto max-w-[680px] text-center"
+          variant="rise"
+          className="mx-auto max-w-[640px] text-center"
         >
-          <h2 className="text-balance text-[2.1rem] leading-[1.1] font-medium tracking-[-0.035em] text-foreground sm:text-[3rem]">
-            Coba langsung HRIS yang bisa menyesuaikan tim Anda
+          <h2 className="text-balance text-[2.1rem] leading-[1.08] font-normal tracking-[-0.035em] text-white sm:text-[3rem]">
+            Coba langsung HRIS yang bisa menyesuaikan tim Anda.
           </h2>
-          <p className="mt-4 text-pretty text-[15.5px] leading-[1.6] text-[#1D2847]/85 sm:text-[16.5px]">
-            Jadwalkan sesi demo untuk melihat absensi, payroll PPh 21 &amp; BPJS,
-            prediksi kehadiran AI, sekaligus diskusi kebutuhan custom perusahaan
-            Anda.
+          <p className="mt-4 text-pretty text-[15.5px] leading-[1.6] text-[#C4D0E5] sm:text-[16px]">
+            Jadwalkan sesi demo untuk melihat absensi, payroll PPh 21 &amp;
+            BPJS, prediksi ketidakhadiran AI, sekaligus diskusi kebutuhan custom
+            perusahaan Anda.
           </p>
         </ScrollReveal>
 
         <ScrollReveal
-          variant="scale"
-          delay={0.08}
-          className="mx-auto mt-10 max-w-[680px] rounded-[28px] bg-white/95 p-6 shadow-[0_26px_60px_-20px_rgba(22,36,86,0.22)] backdrop-blur-md sm:p-8"
+          variant="rise"
+          delay={0.05}
+          className="mx-auto mt-10 max-w-[680px] rounded-[8px] border border-white/15 bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.22),0_28px_64px_-20px_rgba(0,0,0,0.45)] sm:p-8"
         >
-          {submitted ? (
-            <div className="py-5 text-center">
-              <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#d1fae5] text-[#065f46]">
-                <CheckCircle2 className="h-6 w-6" strokeWidth={2} />
-              </div>
-              <h3 className="mt-4 text-[20px] font-medium tracking-[-0.025em] text-foreground">
-                Ringkasan demo siap dikirim
-              </h3>
-              <p className="mx-auto mt-2 max-w-[480px] text-[14.5px] leading-relaxed text-ink-secondary">
-                Data untuk{" "}
-                <span className="font-medium text-foreground">{name}</span> (
-                <span className="font-medium text-foreground">{company}</span> ·{" "}
-                <span className="font-medium text-foreground">{scope}</span>)
-                sudah disiapkan. Lanjutkan lewat aplikasi email Anda agar tim
-                dapat membalas ke{" "}
-                <span className="font-medium text-foreground">{email}</span>.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                <a
-                  href={mailtoHref}
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-6 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.97]"
-                >
-                  <Mail className="h-4 w-4" strokeWidth={1.9} />
-                  <span>Kirim lewat email</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="inline-flex h-11 items-center rounded-full bg-brand-soft px-5 text-[14px] font-medium text-brand transition-transform active:scale-[0.97]"
-                >
-                  Ubah data
-                </button>
-              </div>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-4">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="demo-name"
-                    className="mb-1.5 block text-[13px] font-medium text-foreground"
-                  >
-                    Nama lengkap
-                  </label>
-                  <input
-                    id="demo-name"
-                    type="text"
-                    required
-                    aria-invalid={Boolean(errors.name)}
-                    aria-describedby={errors.name ? "demo-name-error" : undefined}
-                    value={name}
-                    onChange={(e) => {
-                      setName(e.target.value);
-                      clearFieldError("name");
-                    }}
-                    placeholder="Nanda Pratama"
-                    className="h-11 w-full rounded-xl border border-brand/15 bg-[#F8FAFD] px-3.5 text-[14px] text-foreground placeholder:text-ink-muted/70 focus:border-brand focus:bg-white focus:outline-none aria-[invalid=true]:border-[#d43f58] aria-[invalid=true]:bg-[#ffe4e6]/30"
-                  />
-                  {errors.name && (
-                    <p
-                      id="demo-name-error"
-                      role="alert"
-                      className="mt-1.5 text-[12.5px] font-medium text-[#9f1239]"
-                    >
-                      {errors.name}
-                    </p>
-                  )}
+          <AnimatePresence mode="wait" initial={false}>
+            {submitted ? (
+              <motion.div
+                key="submitted"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.15, ease: [0.23, 1, 0.32, 1] },
+                }}
+                exit={{
+                  opacity: 0,
+                  y: -6,
+                  transition: { duration: 0.11, ease: [0.4, 0, 1, 1] },
+                }}
+                className="py-4 text-center"
+              >
+                <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-[6px] bg-[#E6F4EE] text-[#2F7D5B]">
+                  <CheckCircle2 className="h-5 w-5" strokeWidth={2} />
                 </div>
-
-                <div>
-                  <label
-                    htmlFor="demo-email"
-                    className="mb-1.5 block text-[13px] font-medium text-foreground"
-                  >
-                    Email kerja
-                  </label>
-                  <input
-                    id="demo-email"
-                    type="email"
-                    required
-                    aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? "demo-email-error" : undefined}
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      clearFieldError("email");
-                    }}
-                    placeholder="nama@perusahaan.co.id"
-                    className="h-11 w-full rounded-xl border border-brand/15 bg-[#F8FAFD] px-3.5 text-[14px] text-foreground placeholder:text-ink-muted/70 focus:border-brand focus:bg-white focus:outline-none aria-[invalid=true]:border-[#d43f58] aria-[invalid=true]:bg-[#ffe4e6]/30"
-                  />
-                  {errors.email && (
-                    <p
-                      id="demo-email-error"
-                      role="alert"
-                      className="mt-1.5 text-[12.5px] font-medium text-[#9f1239]"
-                    >
-                      {errors.email}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="demo-company"
-                    className="mb-1.5 block text-[13px] font-medium text-foreground"
-                  >
-                    Perusahaan atau instansi
-                  </label>
-                  <input
-                    id="demo-company"
-                    type="text"
-                    required
-                    aria-invalid={Boolean(errors.company)}
-                    aria-describedby={
-                      errors.company ? "demo-company-error" : undefined
-                    }
-                    value={company}
-                    onChange={(e) => {
-                      setCompany(e.target.value);
-                      clearFieldError("company");
-                    }}
-                    placeholder="PT Maju Bersama Nusantara"
-                    className="h-11 w-full rounded-xl border border-brand/15 bg-[#F8FAFD] px-3.5 text-[14px] text-foreground placeholder:text-ink-muted/70 focus:border-brand focus:bg-white focus:outline-none aria-[invalid=true]:border-[#d43f58] aria-[invalid=true]:bg-[#ffe4e6]/30"
-                  />
-                  {errors.company && (
-                    <p
-                      id="demo-company-error"
-                      role="alert"
-                      className="mt-1.5 text-[12.5px] font-medium text-[#9f1239]"
-                    >
-                      {errors.company}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="demo-scope"
-                    className="mb-1.5 block text-[13px] font-medium text-foreground"
-                  >
-                    Paket yang diminati
-                  </label>
-                  <select
-                    id="demo-scope"
-                    value={scope}
-                    onChange={(e) => setScope(e.target.value)}
-                    className="h-11 w-full rounded-xl border border-brand/15 bg-[#F8FAFD] px-3.5 text-[14px] text-foreground focus:border-brand focus:bg-white focus:outline-none"
-                  >
-                    <option value="HRIS + Prediksi AI (Paket lengkap & custom)">
-                      HRIS + Prediksi AI (Paket lengkap &amp; custom)
-                    </option>
-                    <option value="HRIS Standar (Bisa custom)">
-                      HRIS Standar (Bisa custom)
-                    </option>
-                    <option value="Konsultasi kebutuhan custom HRIS">
-                      Konsultasi kebutuhan custom HRIS
-                    </option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="flex flex-col items-center justify-between gap-3 pt-2 sm:flex-row">
-                <p className="text-[12.5px] text-ink-muted">
-                  Mencakup sesi demo Portal Admin HR dan Portal Karyawan.
+                <h3 className="mt-4 text-[20px] font-medium tracking-[-0.02em] text-foreground">
+                  Ringkasan demo siap dikirim
+                </h3>
+                <p className="mx-auto mt-2 max-w-[490px] text-[14.5px] leading-relaxed text-ink-secondary">
+                  Data untuk{" "}
+                  <span className="font-medium text-foreground">{name}</span> (
+                  <span className="font-medium text-foreground">{company}</span>{" "}
+                  · <span className="font-medium text-foreground">{scope}</span>
+                  ) sudah disiapkan. Kirim langsung lewat aplikasi email Anda
+                  atau salin ringkasan untuk dikirim ke{" "}
+                  <span className="font-medium text-foreground">
+                    demo@preddiee.id
+                  </span>
+                  .
                 </p>
-                <Magnet padding={36} magnetStrength={4} maxOffset={6}>
-                  <button
-                    type="submit"
-                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand px-7 text-[14.5px] font-medium text-white shadow-[0_14px_30px_-10px_rgba(22,36,86,0.5)] transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.97] sm:w-auto"
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+                  <a
+                    href={mailtoHref}
+                    className="inline-flex h-11 items-center gap-2 rounded-[6px] bg-brand px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98]"
                   >
-                    <span>Kirim permintaan demo</span>
-                    <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+                    <Mail className="h-4 w-4" strokeWidth={1.9} />
+                    <span>Kirim lewat email</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopySummary}
+                    className="inline-flex h-11 items-center gap-2 rounded-[6px] border border-brand/[0.15] bg-[#F5F7FA] px-4 text-[14px] font-medium text-foreground transition-[background-color,border-color,transform] duration-150 hover:bg-[#EAEFF7] active:scale-[0.98]"
+                  >
+                    {copied ? (
+                      <>
+                        <Check
+                          className="h-4 w-4 text-[#2F7D5B]"
+                          strokeWidth={2.2}
+                        />
+                        <span>Ringkasan tersalin</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-4 w-4" strokeWidth={1.9} />
+                        <span>Salin ringkasan</span>
+                      </>
+                    )}
                   </button>
-                </Magnet>
-              </div>
-            </form>
-          )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setCopyError(false);
+                    }}
+                    className="inline-flex h-11 items-center rounded-[6px] px-4 text-[14px] font-medium text-ink-secondary transition-[color,background-color,transform] duration-150 hover:bg-[#F5F7FA] hover:text-foreground active:scale-[0.98]"
+                  >
+                    Ubah data
+                  </button>
+                </div>
+                {copyError && (
+                  <div
+                    role="alert"
+                    className="mx-auto mt-5 max-w-[520px] rounded-[6px] border border-[#C63951]/25 bg-[#FDECEF]/60 p-3.5 text-left"
+                  >
+                    <p className="text-[13px] font-medium text-[#8C1E32]">
+                      Gagal menyalin otomatis. Salin ringkasan di bawah secara
+                      manual atau klik &ldquo;Kirim lewat email&rdquo;.
+                    </p>
+                    <textarea
+                      readOnly
+                      rows={6}
+                      value={fullSummaryText}
+                      onFocus={(e) => e.currentTarget.select()}
+                      aria-label="Ringkasan permintaan demo untuk disalin manual"
+                      className="mt-2.5 w-full resize-none rounded-[5px] border border-brand/[0.15] bg-white p-2.5 font-mono text-[12px] leading-relaxed text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
+                    />
+                  </div>
+                )}
+              </motion.div>
+            ) : (
+              <motion.form
+                key="form"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.15, ease: [0.23, 1, 0.32, 1] },
+                }}
+                exit={{
+                  opacity: 0,
+                  y: -6,
+                  transition: { duration: 0.11, ease: [0.4, 0, 1, 1] },
+                }}
+                onSubmit={handleSubmit}
+                noValidate
+                className="space-y-4"
+              >
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="demo-name"
+                      className="mb-1.5 block text-[13px] font-medium text-foreground"
+                    >
+                      Nama lengkap
+                    </label>
+                    <input
+                      id="demo-name"
+                      type="text"
+                      required
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={
+                        errors.name ? "demo-name-error" : undefined
+                      }
+                      value={name}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        clearFieldError("name");
+                      }}
+                      placeholder="Nanda Pratama"
+                      className={fieldBaseClass}
+                    />
+                    {errors.name && (
+                      <p
+                        id="demo-name-error"
+                        role="alert"
+                        className="mt-1.5 text-[12.5px] font-medium text-[#8C1E32]"
+                      >
+                        {errors.name}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="demo-email"
+                      className="mb-1.5 block text-[13px] font-medium text-foreground"
+                    >
+                      Email kerja
+                    </label>
+                    <input
+                      id="demo-email"
+                      type="email"
+                      required
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={
+                        errors.email ? "demo-email-error" : undefined
+                      }
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        clearFieldError("email");
+                      }}
+                      placeholder="nama@perusahaan.co.id"
+                      className={fieldBaseClass}
+                    />
+                    {errors.email && (
+                      <p
+                        id="demo-email-error"
+                        role="alert"
+                        className="mt-1.5 text-[12.5px] font-medium text-[#8C1E32]"
+                      >
+                        {errors.email}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="demo-company"
+                      className="mb-1.5 block text-[13px] font-medium text-foreground"
+                    >
+                      Perusahaan atau instansi
+                    </label>
+                    <input
+                      id="demo-company"
+                      type="text"
+                      required
+                      aria-invalid={Boolean(errors.company)}
+                      aria-describedby={
+                        errors.company ? "demo-company-error" : undefined
+                      }
+                      value={company}
+                      onChange={(e) => {
+                        setCompany(e.target.value);
+                        clearFieldError("company");
+                      }}
+                      placeholder="PT Maju Bersama Nusantara"
+                      className={fieldBaseClass}
+                    />
+                    {errors.company && (
+                      <p
+                        id="demo-company-error"
+                        role="alert"
+                        className="mt-1.5 text-[12.5px] font-medium text-[#8C1E32]"
+                      >
+                        {errors.company}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="demo-scope"
+                      className="mb-1.5 block text-[13px] font-medium text-foreground"
+                    >
+                      Paket yang diminati
+                    </label>
+                    <select
+                      id="demo-scope"
+                      value={scope}
+                      onChange={(e) => setScope(e.target.value)}
+                      className={fieldBaseClass}
+                    >
+                      <option value="HRIS + Prediksi AI (Paket lengkap & custom)">
+                        HRIS + Prediksi AI (Paket lengkap &amp; custom)
+                      </option>
+                      <option value="HRIS Standar (Bisa custom)">
+                        HRIS Standar (Bisa custom)
+                      </option>
+                      <option value="Konsultasi kebutuhan custom HRIS">
+                        Konsultasi kebutuhan custom HRIS
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-center justify-between gap-4 border-t border-brand/[0.11] pt-4 sm:flex-row">
+                  <p className="text-[12.5px] text-ink-muted">
+                    Mencakup sesi demo Portal Admin HR dan Portal Karyawan.
+                  </p>
+                  <ActionButton
+                    type="submit"
+                    variant="dark"
+                    icon="plus"
+                    className="w-full sm:w-auto"
+                  >
+                    Siapkan ringkasan demo
+                  </ActionButton>
+                </div>
+              </motion.form>
+            )}
+          </AnimatePresence>
         </ScrollReveal>
       </div>
     </section>

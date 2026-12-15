@@ -14,9 +14,9 @@ import { cn } from "@/lib/utils";
 
 export const SPRING_SMOOTH: Transition = {
   type: "spring",
-  stiffness: 86,
-  damping: 19,
-  mass: 0.9,
+  stiffness: 185,
+  damping: 26,
+  mass: 0.72,
 };
 
 export type RevealVariant =
@@ -39,15 +39,15 @@ interface ScrollRevealProps {
 }
 
 const INITIAL_MAP = {
-  rise: { opacity: 0, y: 72, scale: 0.92 },
-  "blur-rise": { opacity: 0, y: 68, scale: 0.88, filter: "blur(8px)" },
-  scale: { opacity: 0, y: 92, scale: 0.84 },
-  "slide-left": { opacity: 0, x: -72, scale: 0.93 },
-  "slide-right": { opacity: 0, x: 72, scale: 0.93 },
-  "corner-tl": { opacity: 0, x: -68, y: -44, scale: 0.86 },
-  "corner-bl": { opacity: 0, x: -68, y: 54, scale: 0.86 },
-  "corner-tr": { opacity: 0, x: 68, y: -44, scale: 0.86 },
-  "corner-br": { opacity: 0, x: 68, y: 54, scale: 0.86 },
+  rise: { opacity: 0, y: 20, scale: 0.97 },
+  "blur-rise": { opacity: 0, y: 18, scale: 0.97, filter: "blur(4px)" },
+  scale: { opacity: 0, y: 24, scale: 0.96 },
+  "slide-left": { opacity: 0, x: -24, scale: 0.98 },
+  "slide-right": { opacity: 0, x: 24, scale: 0.98 },
+  "corner-tl": { opacity: 0, x: -20, y: -14, scale: 0.97 },
+  "corner-bl": { opacity: 0, x: -20, y: 16, scale: 0.97 },
+  "corner-tr": { opacity: 0, x: 20, y: -14, scale: 0.97 },
+  "corner-br": { opacity: 0, x: 20, y: 16, scale: 0.97 },
 };
 
 const VISIBLE_MAP = {
@@ -66,7 +66,7 @@ export function ScrollReveal({
   children,
   variant = "rise",
   delay = 0,
-  once = false,
+  once = true,
   className,
 }: ScrollRevealProps) {
   const prefersReduced = useReducedMotion();
@@ -75,7 +75,7 @@ export function ScrollReveal({
     <motion.div
       initial={prefersReduced ? false : INITIAL_MAP[variant]}
       whileInView={VISIBLE_MAP[variant]}
-      viewport={{ once, amount: "some", margin: "0px 0px -75px 0px" }}
+      viewport={{ once, amount: "some", margin: "0px 0px -48px 0px" }}
       transition={{
         ...SPRING_SMOOTH,
         delay,
@@ -98,9 +98,9 @@ interface StaggerGroupProps {
 export function StaggerGroup({
   children,
   className,
-  stagger = 0.11,
-  delayChildren = 0.05,
-  once = false,
+  stagger = 0.04,
+  delayChildren = 0.02,
+  once = true,
 }: StaggerGroupProps) {
   const prefersReduced = useReducedMotion();
 
@@ -119,7 +119,7 @@ export function StaggerGroup({
       variants={containerVariants}
       initial={prefersReduced ? "visible" : "hidden"}
       whileInView="visible"
-      viewport={{ once, amount: "some", margin: "0px 0px -70px 0px" }}
+      viewport={{ once, amount: "some", margin: "0px 0px -48px 0px" }}
       className={className}
     >
       {children}
@@ -138,9 +138,9 @@ interface StaggerItemProps {
 export function StaggerItem({
   children,
   className,
-  y = 68,
+  y = 20,
   x = 0,
-  scale = 0.9,
+  scale = 0.97,
 }: StaggerItemProps) {
   const itemVariants: Variants = {
     hidden: { opacity: 0, y, x, scale },
@@ -237,7 +237,7 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-brand"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-[#8DA2C6]"
     />
   );
 }

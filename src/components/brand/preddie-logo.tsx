@@ -31,9 +31,9 @@ export function PreddieLogo({
     >
       <span
         className={cn(
-          "relative inline-flex shrink-0 items-center justify-center rounded-xl",
+          "relative inline-flex shrink-0 items-center justify-center rounded-[6px]",
           size === "lg"
-            ? "h-12 w-12 bg-white shadow-[0_10px_24px_-12px_rgba(22,36,86,0.28)]"
+            ? "h-12 w-12 bg-white shadow-[0_2px_6px_rgba(11,22,44,0.16)]"
             : ""
         )}
       >

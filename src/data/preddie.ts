@@ -42,7 +42,7 @@ export const BENTO_FEATURES_LEFT: BentoFeature[] = [
   },
   {
     id: "prediksi",
-    title: "Prediksi ketidakhadiran berbasis AI",
+    title: "Prediksi ketidakhadiran AI",
     description:
       "AI mendeteksi potensi karyawan yang berisiko tidak hadir dalam 7 hari kerja ke depan, lengkap dengan faktor pemicunya agar HR bisa menyiapkan pengganti lebih awal.",
     icon: "brain",
@@ -100,19 +100,19 @@ export const WORKSPACE_MODULES: WorkspaceModule[] = [
     id: "absensi",
     title: "Absensi online dan pengaturan shift",
     description:
-      "Pantau kehadiran seluruh departemen secara real time di Portal Admin HR, sementara karyawan mencatat jam masuk dan pulang langsung dari HP dengan GPS dan selfie.",
+      "Pantau kehadiran dan jadwal shift seluruh departemen secara langsung di Portal Admin HR, sementara karyawan mencatat jam masuk dan pulang dari HP dengan GPS dan selfie.",
   },
   {
     id: "prediksi",
-    title: "Prediksi risiko ketidakhadiran AI",
+    title: "Prediksi ketidakhadiran AI",
     description:
-      "Lihat daftar karyawan dan bagian dengan risiko absen Rendah, Sedang, atau Tinggi untuk 7 hari ke depan beserta alasan utamanya agar penjadwalan tetap aman.",
+      "Lihat daftar karyawan dan departemen dengan risiko absen rendah, sedang, atau tinggi untuk 7 hari ke depan beserta alasan utamanya di Portal Admin HR, sementara karyawan memantau riwayat absensi bulanannya di HP.",
   },
   {
     id: "payroll",
-    title: "Penggajian PPh 21 TER, BPJS, dan slip gaji",
+    title: "Payroll PPh 21 TER, BPJS, dan pengumuman HR",
     description:
-      "Proses gaji bulanan sesuai PTKP, lembur, potongan keterlambatan, dan 5 program BPJS. Setelah final, ekspor file transfer bank dan bagikan slip gaji langsung ke HP karyawan.",
+      "Proses gaji bulanan sesuai PTKP, lembur, potongan keterlambatan, dan 5 program BPJS hingga ekspor transfer bank dan slip gaji di Portal Admin HR, serta sampaikan pengumuman resmi ke HP karyawan.",
   },
   {
     id: "approval",
@@ -193,7 +193,7 @@ export const SECURITY_TRUST_PILLARS: TrustPillar[] = [
   },
 ];
 
-/** Highlight kemampuan prediksi kehadiran AI */
+/** Highlight kemampuan prediksi ketidakhadiran AI */
 export const AI_HIGHLIGHT_METRICS = [
   {
     label: "Jangkauan peringatan dini",
@@ -240,7 +240,7 @@ export const TOP_RISK_FACTORS = [
   },
   {
     id: "department",
-    label: "Pola jadwal dan beban kerja divisi",
+    label: "Pola jadwal dan beban kerja departemen",
     strength: "Kuat",
     pct: 58,
   },
@@ -264,11 +264,11 @@ export const ROLE_PERSPECTIVES = [
     surface: "Portal Admin HR",
     initials: "HR",
     summary:
-      "Kelola database karyawan, jadwal shift, persetujuan cuti dan lembur, hitung payroll PPh 21 & BPJS, pantau kontrak PKWT, serta cek peringatan risiko absensi AI dalam satu dashboard.",
+      "Kelola database karyawan, jadwal shift, persetujuan cuti dan lembur, hitung payroll PPh 21 & BPJS, pantau kontrak PKWT, serta cek peringatan prediksi ketidakhadiran AI dalam satu dashboard.",
     highlights: [
       "Proses cuti, lembur, dan koreksi absen lebih cepat",
       "Hitung gaji, pajak, dan BPJS otomatis hingga transfer bank",
-      "Pantau prediksi absensi 7 hari ke depan beserta alasannya",
+      "Pantau prediksi ketidakhadiran AI 7 hari ke depan beserta alasannya",
     ],
   },
   {
@@ -288,11 +288,11 @@ export const ROLE_PERSPECTIVES = [
     surface: "Pengaturan & tata kelola",
     initials: "AM",
     summary:
-      "Atur hak akses akun, kebijakan payroll, lokasi kerja, dan penyesuaian aturan perusahaan, lengkap dengan log aktivitas untuk menjaga keamanan data.",
+      "Atur hak akses akun, kebijakan payroll, lokasi kerja, dan penyesuaian aturan perusahaan, lengkap dengan log audit untuk menjaga keamanan data.",
     highlights: [
-      "Kontrol hak akses tiap admin dan divisi secara terpisah",
+      "Kontrol hak akses tiap admin dan departemen secara terpisah",
       "Sesuaikan aturan shift, PTKP, tunjangan, dan radius GPS",
-      "Riwayat perubahan tercatat rapi di log aktivitas",
+      "Riwayat perubahan tercatat rapi di log audit",
     ],
   },
 ];
@@ -317,7 +317,7 @@ export const DEPLOYMENT_PLANS: DeploymentPlan[] = [
     scopeLabel: "Modul inti",
     scopeUnit: "Bisa custom",
     highlighted: false,
-    cta: "Konsultasi paket standar",
+    cta: "Jadwalkan demo paket standar",
     features: [
       "Portal Admin HR di web dan Portal Karyawan di HP",
       "Absensi GPS, selfie, jadwal shift, dan impor/ekspor Excel",
@@ -337,8 +337,8 @@ export const DEPLOYMENT_PLANS: DeploymentPlan[] = [
     cta: "Jadwalkan demo paket lengkap",
     features: [
       "Seluruh fitur HRIS Standar (Portal Admin HR + Portal Karyawan)",
-      "Prediksi risiko ketidakhadiran 7 hari kerja otomatis dari data absensi",
-      "Penjelasan faktor penyebab risiko untuk setiap karyawan dan divisi",
+      "Prediksi ketidakhadiran AI 7 hari kerja otomatis dari data absensi",
+      "Penjelasan faktor penyebab risiko untuk setiap karyawan dan departemen",
       "Penyesuaian prediksi mengikuti pola kehadiran perusahaan Anda",
       "Kustomisasi alur persetujuan, komponen payroll, laporan, hingga modul baru",
     ],
@@ -349,17 +349,17 @@ export const FAQ_ITEMS = [
   {
     question: "Apa bedanya Preddiee dengan software HRIS pada umumnya?",
     answer:
-      "Preddiee menyediakan seluruh fitur HRIS yang biasa dipakai perusahaan, mulai dari absensi, shift, cuti, lembur, hingga payroll PPh 21 dan BPJS. Bedanya, Preddiee dilengkapi prediksi ketidakhadiran berbasis AI dan sistemnya bisa dicustom agar mengikuti aturan kerja perusahaan Anda.",
+      "Preddiee menyediakan seluruh fitur HRIS yang biasa dipakai perusahaan, mulai dari absensi, shift, cuti, lembur, hingga payroll PPh 21 dan BPJS. Bedanya, Preddiee dilengkapi prediksi ketidakhadiran AI dan sistemnya bisa dikustomisasi agar mengikuti aturan kerja perusahaan Anda.",
   },
   {
-    question: "Bagian apa saja yang bisa dicustom di Preddiee?",
+    question: "Bagian apa saja yang bisa dikustomisasi di Preddiee?",
     answer:
       "Hampir semua aturan operasional bisa disesuaikan, termasuk struktur organisasi, pola shift, komponen tunjangan dan potongan gaji, alur persetujuan bertingkat, format laporan Excel atau transfer bank, hingga penambahan modul khusus sesuai kebutuhan perusahaan.",
   },
   {
     question: "Bagaimana cara kerja prediksi ketidakhadiran AI di Preddiee?",
     answer:
-      "AI mempelajari riwayat kehadiran di perusahaan Anda, lalu mengelompokkan potensi ketidakhadiran untuk 7 hari kerja ke depan ke dalam tingkat Rendah, Sedang, dan Tinggi. Setiap peringatan selalu disertai alasan utamanya agar tim HR dan supervisor mudah mengambil langkah.",
+      "AI mempelajari riwayat kehadiran di perusahaan Anda, lalu mengelompokkan potensi ketidakhadiran untuk 7 hari kerja ke depan ke dalam tingkat rendah, sedang, dan tinggi. Setiap peringatan selalu disertai alasan utamanya agar tim HR dan supervisor mudah mengambil langkah.",
   },
   {
     question: "Apakah karyawan harus mengunduh aplikasi di Play Store atau App Store?",
@@ -375,14 +375,12 @@ export const FAQ_ITEMS = [
 
 export const FOOTER_LINKS = {
   platform: [
-    { label: "Portal Admin HR", href: "#workspace" },
-    { label: "Portal Karyawan", href: "#workspace" },
-    { label: "Prediksi kehadiran AI", href: "#evaluasi-ai" },
+    { label: "Tampilan aplikasi", href: "#workspace" },
+    { label: "Prediksi ketidakhadiran AI", href: "#evaluasi-ai" },
     { label: "Ekosistem modul", href: "#arsitektur" },
   ],
-  modul: [
-    { label: "Absensi & shift", href: "#fitur" },
-    { label: "Payroll PPh 21 & BPJS", href: "#fitur" },
+  solusi: [
+    { label: "Fitur utama HRIS", href: "#fitur" },
     { label: "Perbandingan & keamanan", href: "#solusi" },
     { label: "Hak akses & peran", href: "#peran" },
   ],

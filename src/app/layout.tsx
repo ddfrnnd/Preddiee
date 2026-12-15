@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | Preddiee",
   },
   description:
-    "Software HRIS untuk kelola absensi, shift, cuti, lembur, dan payroll PPh 21 TER serta BPJS. Dilengkapi prediksi ketidakhadiran berbasis AI dan bisa dicustom sesuai kebutuhan perusahaan.",
+    "Software HRIS untuk kelola absensi, shift, cuti, lembur, dan payroll PPh 21 TER serta BPJS. Dilengkapi prediksi ketidakhadiran AI dan bisa dikustomisasi sesuai kebutuhan perusahaan.",
   icons: {
     icon: "/favicon.svg",
   },

@@ -4,15 +4,15 @@ Landing page resmi **Preddiee**, software HRIS Indonesia untuk mengelola absensi
 
 ## Fitur & Section Landing Page
 
-- **Hero & Preview Dual Portal** — Latar langit animasi dengan efek parallax scroll serta pratinjau langsung **Portal Admin HR (Web)** dan **Portal Karyawan (Mobile)**.
+- **Navbar & Hero Arsitektural** — Navigasi sticky deep navy (`#0B162C`) dengan active-section indicator, latar fotografi arsitektur kaca korporat, serta pratinjau langsung **Portal Admin HR (Web)** dan **Portal Karyawan (Mobile)** berdampingan.
 - **Marquee Sektor Industri** — Menampilkan cakupan sektor operasional seperti manufaktur, ritel & F&B, logistik, kesehatan, hingga konstruksi.
-- **Bento Fitur Utama** — Sorotan absensi GPS + selfie & shift, prediksi ketidakhadiran AI 7 hari ke depan, payroll otomatis PPh 21 TER & BPJS, dan kustomisasi kebijakan.
-- **Alur Implementasi** — Ringkasan 3 tahap penerapan Preddiee di perusahaan.
+- **Strip Fitur Utama** — 4 kolom fitur inti (Absensi GPS + selfie & shift, Prediksi ketidakhadiran AI 7 hari, Payroll otomatis PPh 21 TER & BPJS, dan Kustomisasi kebijakan).
 - **Interactive Workspace** — Pratinjau interaktif antar modul (Absensi & Shift, Prediksi AI, Payroll & Slip Gaji, serta Database Karyawan & Pengajuan) untuk tampilan web dan mobile.
-- **Evaluasi & Faktor Prediksi AI** — Metrik utama peringatan dini 7 hari kerja beserta 5 indikator risiko yang dibaca model AI.
-- **Perbandingan & Keamanan Data** — Perbandingan HRIS standar vs Preddiee serta pilar hak akses peran, opsi cloud/on-premise, dan bantuan migrasi.
-- **Ekosistem Modul & Perspektif Peran** — Visualisasi keterhubungan modul dan manfaat bagi Tim HR, Karyawan, serta Admin & Manajemen.
-- **Pilihan Paket, FAQ & Form Jadwal Demo** — Perbandingan paket (*HRIS Standar* dan *HRIS + Prediksi AI*), daftar pertanyaan umum, serta formulir permintaan demo.
+- **Alur Implementasi** — 3 tahap penerapan Preddiee berdampingan visual arsitektur kaca korporat.
+- **Evaluasi & Faktor Prediksi AI** — Band gelap deep navy dengan metrik peringatan dini 7 hari kerja, 5 indikator risiko utama, dan 3 tingkat prioritas tindak lanjut.
+- **Perbandingan & Keamanan Data** — Tabel perbandingan HRIS standar vs Preddiee serta pilar hak akses peran, opsi cloud/on-premise, dan bantuan migrasi.
+- **Ekosistem Modul & Perspektif Peran** — Grid 8 modul terintegrasi dan ringkasan manfaat bagi Tim HR, Karyawan, serta Admin & Manajemen.
+- **Pilihan Paket, FAQ & Form Jadwal Demo** — Perbandingan paket (*HRIS Standar* dan *HRIS + Prediksi AI*) dengan auto-pilih paket ke formulir demo, FAQ 2 kolom, serta tombol **Kirim lewat email** dan **Salin ringkasan**.
 
 ## Tech Stack
 
@@ -66,25 +66,22 @@ npm run dev
 public/
 ├── favicon.svg
 ├── logo-preddie.png
-├── images/                  # Aset gambar latar langit & efek awan
+├── images/                  # Fotografi arsitektur kaca korporat (Hero, Workflow, CTA)
 └── mockups/                 # Tangkapan layar Portal Admin HR (web) & Portal Karyawan (mobile)
 
 src/
 ├── app/
-│   ├── globals.css          # Konfigurasi tema, warna brand, dan styling global
-│   ├── layout.tsx           # Root layout, font Geist, metadata SEO, dan MotionProvider
+│   ├── globals.css          # Konfigurasi token tema institutional navy, tipografi, dan aksesibilitas
+│   ├── layout.tsx           # Root layout, font Geist & Geist Mono, metadata SEO, MotionProvider
 │   └── page.tsx             # Komposisi seluruh section landing page
 ├── components/
-│   ├── BlurText.tsx         # Komponen animasi teks (React Bits)
 │   ├── CountUp.tsx          # Komponen animasi angka metrik (React Bits)
-│   ├── LogoLoop.tsx         # Komponen marquee/loop (React Bits)
-│   ├── Magnet.tsx           # Efek magnetik tombol CTA (React Bits)
-│   ├── SpotlightCard.tsx    # Kartu interaktif dengan sorotan kursor (React Bits)
+│   ├── LogoLoop.tsx         # Komponen marquee sektor industri (React Bits)
 │   ├── brand/               # Logo & wordmark Preddiee
 │   ├── mockups/             # Frame mockup dashboard web & mobile HRIS
 │   ├── motion/              # MotionProvider & helper scroll reveal / progress bar
 │   ├── sections/            # Seluruh section halaman (Navbar, Hero, Workspace, Pricing, FAQ, Footer, dll.)
-│   └── visuals/             # Latar langit animasi (AnimatedSkyBackdrop)
+│   └── ui/                  # Komponen kontrol inti (ActionButton)
 ├── data/
 │   └── preddie.ts           # Sumber data terpusat (navigasi, fitur, metrik AI, paket, FAQ, footer)
 └── lib/

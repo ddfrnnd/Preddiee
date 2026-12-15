@@ -50,12 +50,12 @@ export function HrisMobileMockup({
   return (
     <div
       className={cn(
-        "relative mx-auto w-[238px] rounded-[40px] bg-[#0C1740] p-[9px] text-left shadow-[0_32px_70px_-16px_rgba(22,36,86,0.38)] ring-1 ring-white/25 sm:w-[248px]",
+        "relative mx-auto w-[228px] rounded-[34px] bg-[#0B162C] p-[8px] text-left shadow-[0_2px_8px_rgba(11,22,44,0.22),0_28px_64px_-16px_rgba(11,22,44,0.45)] ring-1 ring-white/18 sm:w-[244px]",
         className
       )}
     >
       {/* Realistic Inner Phone Screen (Status Bar + Real 390x844 Screenshot) */}
-      <div className="flex flex-col overflow-hidden rounded-[31px] bg-white">
+      <div className="flex flex-col overflow-hidden rounded-[26px] bg-white">
         <div
           aria-hidden="true"
           className="flex items-center justify-between bg-white px-4 pb-1.5 pt-2 text-[9.5px] font-semibold text-foreground tabular-nums"
@@ -69,10 +69,17 @@ export function HrisMobileMockup({
           <AnimatePresence mode="wait">
             <motion.div
               key={screen.src}
-              initial={{ opacity: 0, scale: 0.985, filter: "blur(3px)" }}
-              animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-              exit={{ opacity: 0, scale: 0.99, filter: "blur(3px)" }}
-              transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
+              initial={{ opacity: 0, scale: 0.99 }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+                transition: { duration: 0.14, ease: [0.23, 1, 0.32, 1] },
+              }}
+              exit={{
+                opacity: 0,
+                scale: 0.99,
+                transition: { duration: 0.11, ease: [0.4, 0, 1, 1] },
+              }}
               className="relative h-full w-full"
             >
               <Image
