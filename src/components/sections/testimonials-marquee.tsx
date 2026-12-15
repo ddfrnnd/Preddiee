@@ -11,13 +11,13 @@ export function TestimonialsMarquee() {
     <section id="peran" className="scroll-mt-[72px] bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[1.2fr_0.9fr] lg:gap-12">
-          <ScrollReveal variant="rise">
+          <ScrollReveal variant="mask-rise">
             <h2 className="text-balance text-[2rem] leading-[1.08] font-normal tracking-[-0.03em] text-foreground sm:text-[2.75rem] lg:text-[3rem]">
               Nyaman dipakai tim HR, karyawan, dan manajemen.
             </h2>
           </ScrollReveal>
 
-          <ScrollReveal variant="rise" delay={0.04}>
+          <ScrollReveal variant="rise" delay={0.1}>
             <p className="max-w-[440px] text-pretty text-[15.5px] leading-[1.6] text-ink-secondary">
               Setiap peran mendapat tampilan dan hak akses yang sesuai dengan
               tugas hariannya agar operasional lebih cepat dan data tetap aman.
@@ -26,11 +26,12 @@ export function TestimonialsMarquee() {
         </div>
 
         <StaggerGroup
-          stagger={0.04}
+          stagger={0.1}
+          delayChildren={0.06}
           className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3"
         >
           {ROLE_PERSPECTIVES.map((item) => (
-            <StaggerItem key={item.role}>
+            <StaggerItem key={item.role} y={36} scale={0.96}>
               <article className="flex h-full flex-col justify-between rounded-[8px] border border-brand/[0.11] bg-[#F5F7FA] p-6 sm:p-7">
                 <div>
                   <div className="flex items-center gap-3">

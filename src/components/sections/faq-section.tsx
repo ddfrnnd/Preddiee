@@ -18,10 +18,12 @@ export function FaqSection() {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
           <div className="lg:sticky lg:top-28">
-            <ScrollReveal variant="rise">
+            <ScrollReveal variant="mask-rise">
               <h2 className="text-balance text-[2rem] leading-[1.08] font-normal tracking-[-0.03em] text-foreground sm:text-[2.65rem]">
                 Pertanyaan yang sering diajukan.
               </h2>
+            </ScrollReveal>
+            <ScrollReveal variant="rise" delay={0.08}>
               <p className="mt-4 max-w-[400px] text-pretty text-[15px] leading-[1.6] text-ink-secondary">
                 Informasi singkat seputar fitur HRIS, opsi kustomisasi, prediksi
                 ketidakhadiran AI, dan aturan payroll Indonesia di Preddiee.
@@ -30,7 +32,8 @@ export function FaqSection() {
           </div>
 
           <StaggerGroup
-            stagger={0.035}
+            stagger={0.075}
+            delayChildren={0.06}
             className="divide-y divide-brand/[0.11] border-y border-brand/[0.11]"
           >
             {FAQ_ITEMS.map((item, idx) => {
@@ -39,7 +42,8 @@ export function FaqSection() {
               return (
                 <StaggerItem
                   key={item.question}
-                  y={14}
+                  y={24}
+                  scale={1}
                   className="h-auto py-5 sm:py-6"
                 >
                   <button

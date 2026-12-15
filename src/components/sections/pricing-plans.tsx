@@ -31,26 +31,28 @@ export function PricingPlans() {
       className="scroll-mt-[72px] border-y border-brand/[0.11] bg-[#F5F7FA] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <ScrollReveal
-          variant="rise"
-          className="mx-auto max-w-[640px] text-center"
-        >
-          <h2 className="text-balance text-[2rem] leading-[1.08] font-normal tracking-[-0.03em] text-foreground sm:text-[2.75rem] lg:text-[3rem]">
-            Pilih paket sesuai kebutuhan perusahaan Anda.
-          </h2>
-          <p className="mt-4 text-pretty text-[15.5px] leading-[1.6] text-ink-secondary">
-            Tersedia paket HRIS standar maupun paket lengkap dengan prediksi
-            ketidakhadiran AI. Keduanya dapat disesuaikan dengan aturan bisnis
-            Anda.
-          </p>
-        </ScrollReveal>
+        <div className="mx-auto max-w-[640px] text-center">
+          <ScrollReveal variant="mask-rise">
+            <h2 className="text-balance text-[2rem] leading-[1.08] font-normal tracking-[-0.03em] text-foreground sm:text-[2.75rem] lg:text-[3rem]">
+              Pilih paket sesuai kebutuhan perusahaan Anda.
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal variant="rise" delay={0.08}>
+            <p className="mt-4 text-pretty text-[15.5px] leading-[1.6] text-ink-secondary">
+              Tersedia paket HRIS standar maupun paket lengkap dengan prediksi
+              ketidakhadiran AI. Keduanya dapat disesuaikan dengan aturan bisnis
+              Anda.
+            </p>
+          </ScrollReveal>
+        </div>
 
         <StaggerGroup
-          stagger={0.04}
+          stagger={0.14}
+          delayChildren={0.08}
           className="mx-auto mt-12 grid max-w-[920px] grid-cols-1 gap-6 md:grid-cols-2"
         >
           {DEPLOYMENT_PLANS.map((plan) => (
-            <StaggerItem key={plan.id}>
+            <StaggerItem key={plan.id} y={40} scale={0.96}>
               <div
                 className={cn(
                   "flex h-full flex-col justify-between rounded-[8px] p-7 sm:p-8",

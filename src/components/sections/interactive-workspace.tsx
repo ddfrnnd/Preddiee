@@ -5,7 +5,12 @@ import { AnimatePresence, motion } from "motion/react";
 import { Monitor, Smartphone } from "lucide-react";
 import { HrisDashboardMockup } from "@/components/mockups/hris-dashboard-mockup";
 import { HrisMobileMockup } from "@/components/mockups/hris-mobile-mockup";
-import { ScrollReveal } from "@/components/motion/scroll-reveal";
+import {
+  ScrollParallax,
+  ScrollReveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/motion/scroll-reveal";
 import { WORKSPACE_MODULES, type WorkspaceModuleId } from "@/data/preddie";
 import { cn } from "@/lib/utils";
 
@@ -42,96 +47,106 @@ export function InteractiveWorkspace() {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.88fr_1.22fr] lg:gap-14">
           {/* Left Column: Regular-Weight Display Heading + Hairline Interactive Accordion */}
-          <ScrollReveal variant="rise">
-            <h2 className="text-balance text-[2rem] leading-[1.08] font-normal tracking-[-0.03em] text-foreground sm:text-[2.65rem]">
-              Satu sistem untuk tim HR dan karyawan Anda.
-            </h2>
-            <p className="mt-4 max-w-[460px] text-[15.5px] leading-[1.6] text-ink-secondary">
-              Pilih modul di bawah dan ganti tampilan antara Portal Admin HR dan
-              Portal Karyawan untuk melihat langsung cara kerjanya.
-            </p>
+          <div>
+            <ScrollReveal variant="mask-rise">
+              <h2 className="text-balance text-[2rem] leading-[1.08] font-normal tracking-[-0.03em] text-foreground sm:text-[2.65rem]">
+                Satu sistem untuk tim HR dan karyawan Anda.
+              </h2>
+            </ScrollReveal>
+            <ScrollReveal variant="rise" delay={0.08}>
+              <p className="mt-4 max-w-[460px] text-[15.5px] leading-[1.6] text-ink-secondary">
+                Pilih modul di bawah dan ganti tampilan antara Portal Admin HR
+                dan Portal Karyawan untuk melihat langsung cara kerjanya.
+              </p>
+            </ScrollReveal>
 
-            <div className="mt-9 divide-y divide-brand/[0.11] border-y border-brand/[0.11]">
+            <StaggerGroup
+              stagger={0.075}
+              delayChildren={0.08}
+              className="mt-9 divide-y divide-brand/[0.11] border-y border-brand/[0.11]"
+            >
               {WORKSPACE_MODULES.map((mod, idx) => {
                 const isOpen = mod.id === activeId;
                 return (
-                  <div
-                    key={mod.id}
-                    className={cn(
-                      "transition-colors duration-150",
-                      isOpen ? "bg-white px-4 -mx-4 rounded-[6px]" : ""
-                    )}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setActiveId(mod.id)}
-                      aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-4 py-4 text-left transition-[color,transform] duration-150 active:scale-[0.99]"
+                  <StaggerItem key={mod.id} y={24} scale={1} className="h-auto">
+                    <div
+                      className={cn(
+                        "transition-colors duration-150",
+                        isOpen ? "bg-white px-4 -mx-4 rounded-[6px]" : ""
+                      )}
                     >
-                      <span className="flex items-baseline gap-3">
-                        <span className="font-mono text-[11.5px] text-ink-muted tabular-nums">
-                          0{idx + 1}
+                      <button
+                        type="button"
+                        onClick={() => setActiveId(mod.id)}
+                        aria-expanded={isOpen}
+                        className="flex w-full items-center justify-between gap-4 py-4 text-left transition-[color,transform] duration-150 active:scale-[0.99]"
+                      >
+                        <span className="flex items-baseline gap-3">
+                          <span className="font-mono text-[11.5px] text-ink-muted tabular-nums">
+                            0{idx + 1}
+                          </span>
+                          <span
+                            className={cn(
+                              "text-[16.5px] font-medium tracking-[-0.015em] transition-colors",
+                              isOpen
+                                ? "text-brand"
+                                : "text-foreground/78 hover:text-foreground"
+                            )}
+                          >
+                            {mod.title}
+                          </span>
                         </span>
                         <span
                           className={cn(
-                            "text-[16.5px] font-medium tracking-[-0.015em] transition-colors",
-                            isOpen
-                              ? "text-brand"
-                              : "text-foreground/78 hover:text-foreground"
+                            "h-2 w-2 shrink-0 rounded-[2px] transition-colors duration-150",
+                            isOpen ? "bg-brand" : "bg-[#C5D0E2]"
                           )}
-                        >
-                          {mod.title}
-                        </span>
-                      </span>
-                      <span
-                        className={cn(
-                          "h-2 w-2 shrink-0 rounded-[2px] transition-colors duration-150",
-                          isOpen ? "bg-brand" : "bg-[#C5D0E2]"
-                        )}
-                        aria-hidden="true"
-                      />
-                    </button>
+                          aria-hidden="true"
+                        />
+                      </button>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{
-                            height: "auto",
-                            opacity: 1,
-                            transition: {
-                              duration: 0.2,
-                              ease: [0.23, 1, 0.32, 1],
-                            },
-                          }}
-                          exit={{
-                            height: 0,
-                            opacity: 0,
-                            transition: {
-                              duration: 0.14,
-                              ease: [0.4, 0, 1, 1],
-                            },
-                          }}
-                          className="overflow-hidden"
-                        >
-                          <p className="pb-5 pl-7 pr-4 text-[14.5px] leading-[1.6] text-ink-secondary">
-                            {mod.description}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{
+                              height: "auto",
+                              opacity: 1,
+                              transition: {
+                                duration: 0.2,
+                                ease: [0.23, 1, 0.32, 1],
+                              },
+                            }}
+                            exit={{
+                              height: 0,
+                              opacity: 0,
+                              transition: {
+                                duration: 0.14,
+                                ease: [0.4, 0, 1, 1],
+                              },
+                            }}
+                            className="overflow-hidden"
+                          >
+                            <p className="pb-5 pl-7 pr-4 text-[14.5px] leading-[1.6] text-ink-secondary">
+                              {mod.description}
+                            </p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  </StaggerItem>
                 );
               })}
-            </div>
-          </ScrollReveal>
+            </StaggerGroup>
+          </div>
 
           {/* Right Column: Institutional Dark Navy Architectural Stage */}
-          <ScrollReveal
-            variant="rise"
-            delay={0.05}
-            className="relative overflow-hidden rounded-[10px] border border-[#1E335A] bg-[#0B162C] p-4 sm:p-6"
-          >
+          <ScrollParallax offsetY={[22, -22]}>
+            <ScrollReveal
+              variant="scale"
+              delay={0.08}
+              className="relative overflow-hidden rounded-[10px] border border-[#1E335A] bg-[#0B162C] p-4 sm:p-6"
+            >
             <div className="relative z-10 flex flex-col">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div className="inline-flex rounded-[8px] border border-white/12 bg-[#11203B] p-1">
@@ -227,7 +242,8 @@ export function InteractiveWorkspace() {
                 </AnimatePresence>
               </div>
             </div>
-          </ScrollReveal>
+            </ScrollReveal>
+          </ScrollParallax>
         </div>
       </div>
     </section>

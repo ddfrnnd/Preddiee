@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Activity, Database, Users } from "lucide-react";
 import CountUp from "@/components/CountUp";
 import {
+  EASE_EDITORIAL,
   ScrollReveal,
   StaggerGroup,
   StaggerItem,
@@ -27,13 +28,13 @@ export function ImpactMetrics() {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         {/* Asymmetric Dark Band Header */}
         <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[1.2fr_0.9fr] lg:gap-12">
-          <ScrollReveal variant="rise">
+          <ScrollReveal variant="mask-rise">
             <h2 className="text-balance text-[2rem] leading-[1.08] font-normal tracking-[-0.03em] text-white sm:text-[2.75rem] lg:text-[3rem]">
               Prediksi ketidakhadiran AI agar shift tidak mendadak kosong.
             </h2>
           </ScrollReveal>
 
-          <ScrollReveal variant="rise" delay={0.04}>
+          <ScrollReveal variant="rise" delay={0.1}>
             <p className="max-w-[440px] text-pretty text-[15.5px] leading-[1.6] text-[#B5C2D9]">
               Selain fitur HRIS harian, Preddiee membaca pola riwayat kehadiran
               dan memberi peringatan dini karyawan berisiko tidak hadir, lengkap
@@ -44,13 +45,14 @@ export function ImpactMetrics() {
 
         {/* 3 Dark Architectural KPI Panels */}
         <StaggerGroup
-          stagger={0.04}
+          stagger={0.1}
+          delayChildren={0.06}
           className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3"
         >
           {AI_HIGHLIGHT_METRICS.map((metric) => {
             const Icon = ICON_MAP[metric.icon];
             return (
-              <StaggerItem key={metric.label}>
+              <StaggerItem key={metric.label} y={36} scale={0.96}>
                 <div className="flex h-full flex-col justify-between rounded-[8px] border border-[#8DA2C6]/16 bg-[#11203B] p-6 sm:p-7">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[13px] font-medium text-[#B5C2D9]">
@@ -85,8 +87,8 @@ export function ImpactMetrics() {
         {/* Bottom 2-Column Risk Factors & 3-Tier Action Matrix */}
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[1.2fr_0.8fr]">
           <ScrollReveal
-            variant="rise"
-            delay={0.04}
+            variant="slide-left"
+            delay={0.06}
             className="rounded-[8px] border border-[#8DA2C6]/16 bg-[#11203B] p-6 sm:p-7"
           >
             <div className="flex items-center justify-between gap-2">
@@ -116,12 +118,12 @@ export function ImpactMetrics() {
                       viewport={{
                         once: true,
                         amount: "some",
-                        margin: "0px 0px -48px 0px",
+                        margin: "0px 0px -80px 0px",
                       }}
                       transition={{
-                        duration: 0.55,
-                        delay: 0.04 + idx * 0.04,
-                        ease: [0.23, 1, 0.32, 1],
+                        duration: 0.78,
+                        delay: 0.1 + idx * 0.085,
+                        ease: EASE_EDITORIAL,
                       }}
                     />
                   </div>
@@ -131,8 +133,8 @@ export function ImpactMetrics() {
           </ScrollReveal>
 
           <ScrollReveal
-            variant="rise"
-            delay={0.06}
+            variant="slide-right"
+            delay={0.12}
             className="flex flex-col justify-between rounded-[8px] border border-[#8DA2C6]/16 bg-[#11203B] p-6 sm:p-7"
           >
             <div>

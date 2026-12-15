@@ -1,8 +1,15 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import { Check, CheckCircle2, Copy, Mail } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { ActionButton } from "@/components/ui/action-button";
@@ -14,6 +21,8 @@ interface FormErrors {
 }
 
 export function ClosingCta() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReduced = useReducedMotion();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -24,6 +33,26 @@ export function ClosingCta() {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    mass: 0.35,
+  });
+  const backdropY = useTransform(
+    smoothProgress,
+    [0, 1],
+    prefersReduced ? [0, 0] : [-42, 42]
+  );
+  const backdropScale = useTransform(
+    smoothProgress,
+    [0, 1],
+    prefersReduced ? [1, 1] : [1.12, 1.02]
+  );
 
   useEffect(() => {
     const onSelectPlan = (event: Event) => {
@@ -108,21 +137,27 @@ export function ClosingCta() {
 
   return (
     <section
+      ref={sectionRef}
       id="kontak-demo"
       className="relative isolate scroll-mt-[72px] overflow-hidden bg-[#0B162C] py-20 sm:py-24"
     >
-      {/* Monetrax Architectural Dark Glass Facade Backdrop */}
+      {/* Monetrax Architectural Dark Glass Facade Backdrop with Scroll Depth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
-        <Image
-          src="/images/cta-architecture.jpg"
-          alt=""
-          fill
-          unoptimized
-          className="object-cover object-center opacity-45 select-none"
-        />
+        <motion.div
+          style={{ y: backdropY, scale: backdropScale }}
+          className="relative h-full w-full will-change-transform"
+        >
+          <Image
+            src="/images/cta-architecture.jpg"
+            alt=""
+            fill
+            unoptimized
+            className="object-cover object-center opacity-45 select-none"
+          />
+        </motion.div>
         <div
           className="absolute inset-0"
           style={{
@@ -133,23 +168,24 @@ export function ClosingCta() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[920px] px-4 sm:px-6">
-        <ScrollReveal
-          variant="rise"
-          className="mx-auto max-w-[640px] text-center"
-        >
-          <h2 className="text-balance text-[2.1rem] leading-[1.08] font-normal tracking-[-0.035em] text-white sm:text-[3rem]">
-            Coba langsung HRIS yang bisa menyesuaikan tim Anda.
-          </h2>
-          <p className="mt-4 text-pretty text-[15.5px] leading-[1.6] text-[#C4D0E5] sm:text-[16px]">
-            Jadwalkan sesi demo untuk melihat absensi, payroll PPh 21 &amp;
-            BPJS, prediksi ketidakhadiran AI, sekaligus diskusi kebutuhan custom
-            perusahaan Anda.
-          </p>
-        </ScrollReveal>
+        <div className="mx-auto max-w-[640px] text-center">
+          <ScrollReveal variant="mask-rise">
+            <h2 className="text-balance text-[2.1rem] leading-[1.08] font-normal tracking-[-0.035em] text-white sm:text-[3rem]">
+              Coba langsung HRIS yang bisa menyesuaikan tim Anda.
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal variant="rise" delay={0.08}>
+            <p className="mt-4 text-pretty text-[15.5px] leading-[1.6] text-[#C4D0E5] sm:text-[16px]">
+              Jadwalkan sesi demo untuk melihat absensi, payroll PPh 21 &amp;
+              BPJS, prediksi ketidakhadiran AI, sekaligus diskusi kebutuhan
+              custom perusahaan Anda.
+            </p>
+          </ScrollReveal>
+        </div>
 
         <ScrollReveal
-          variant="rise"
-          delay={0.05}
+          variant="scale"
+          delay={0.12}
           className="mx-auto mt-10 max-w-[680px] rounded-[8px] border border-white/15 bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.22),0_28px_64px_-20px_rgba(0,0,0,0.45)] sm:p-8"
         >
           <AnimatePresence mode="wait" initial={false}>

@@ -28,13 +28,13 @@ export function ComparisonTrust() {
     <section id="solusi" className="scroll-mt-[72px] bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[1.2fr_0.9fr] lg:gap-12">
-          <ScrollReveal variant="rise">
+          <ScrollReveal variant="mask-rise">
             <h2 className="text-balance text-[2rem] leading-[1.08] font-normal tracking-[-0.03em] text-foreground sm:text-[2.75rem] lg:text-[3rem]">
               Kenapa memilih Preddiee dibanding HRIS biasa?
             </h2>
           </ScrollReveal>
 
-          <ScrollReveal variant="rise" delay={0.04}>
+          <ScrollReveal variant="rise" delay={0.1}>
             <p className="max-w-[440px] text-pretty text-[15.5px] leading-[1.6] text-ink-secondary">
               Semua fitur HRIS operasional tetap lengkap, ditambah keunggulan
               prediksi ketidakhadiran AI, kebebasan kustomisasi, dan opsi server
@@ -45,8 +45,8 @@ export function ComparisonTrust() {
 
         {/* Crisp Architectural Comparison Matrix */}
         <ScrollReveal
-          variant="rise"
-          delay={0.04}
+          variant="scale"
+          delay={0.06}
           className="mt-12 overflow-hidden rounded-[8px] border border-brand/[0.12] bg-white"
         >
           {/* Desktop Table Header */}
@@ -67,11 +67,12 @@ export function ComparisonTrust() {
 
           {/* Comparison Rows */}
           <StaggerGroup
-            stagger={0.035}
+            stagger={0.075}
+            delayChildren={0.06}
             className="divide-y divide-brand/[0.11]"
           >
             {HRIS_COMPARISON_ROWS.map((row) => (
-              <StaggerItem key={row.aspect} y={14} className="h-auto">
+              <StaggerItem key={row.aspect} y={22} scale={1} className="h-auto">
                 {/* Desktop Row */}
                 <div className="hidden grid-cols-[0.9fr_1fr_1.15fr] md:grid">
                   <div className="flex items-center px-6 py-5 text-[14.5px] font-medium text-foreground">
@@ -140,13 +141,14 @@ export function ComparisonTrust() {
 
         {/* Security, Deployment Flexibility & Migration Trust Strip */}
         <StaggerGroup
-          stagger={0.04}
+          stagger={0.095}
+          delayChildren={0.06}
           className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3"
         >
           {SECURITY_TRUST_PILLARS.map((item) => {
             const Icon = TRUST_ICON_MAP[item.icon];
             return (
-              <StaggerItem key={item.title}>
+              <StaggerItem key={item.title} y={34} scale={0.96}>
                 <div className="flex h-full flex-col justify-between rounded-[8px] border border-brand/[0.11] bg-[#F5F7FA] p-6">
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border border-brand/[0.12] bg-white text-brand">
                     <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
