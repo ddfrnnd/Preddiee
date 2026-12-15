@@ -133,7 +133,7 @@ export function ClosingCta() {
   };
 
   const fieldBaseClass =
-    "h-11 w-full rounded-[6px] border border-brand/[0.15] bg-[#F5F7FA] px-3.5 text-[14px] text-foreground placeholder:text-ink-muted/75 transition-[border-color,background-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:border-brand focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-brand/20 aria-[invalid=true]:border-[#C63951] aria-[invalid=true]:bg-[#FDECEF]/50";
+    "min-h-11 w-full rounded-[6px] border border-brand/[0.15] bg-[#F5F7FA] px-3.5 text-[16px] text-foreground placeholder:text-ink-muted/75 transition-[border-color,background-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:border-brand focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-brand/20 aria-[invalid=true]:border-[#C63951] aria-[invalid=true]:bg-[#FDECEF]/50 sm:h-11 sm:text-[14px]";
 
   return (
     <section

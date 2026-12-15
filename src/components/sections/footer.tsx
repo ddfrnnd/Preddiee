@@ -24,7 +24,7 @@ export function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="inline-flex min-h-9 items-center py-1 text-[14px] text-[#C4D0E5] transition-colors duration-150 hover:text-white focus-visible:outline-[#8DA2C6]"
+                    className="inline-flex min-h-11 items-center py-1 text-[14px] text-[#C4D0E5] transition-colors duration-150 hover:text-white focus-visible:outline-[#8DA2C6] md:min-h-9"
                   >
                     {link.label}
                   </a>
@@ -42,7 +42,7 @@ export function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="inline-flex min-h-9 items-center py-1 text-[14px] text-[#C4D0E5] transition-colors duration-150 hover:text-white focus-visible:outline-[#8DA2C6]"
+                    className="inline-flex min-h-11 items-center py-1 text-[14px] text-[#C4D0E5] transition-colors duration-150 hover:text-white focus-visible:outline-[#8DA2C6] md:min-h-9"
                   >
                     {link.label}
                   </a>
@@ -60,7 +60,7 @@ export function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="inline-flex min-h-9 items-center py-1 text-[14px] text-[#C4D0E5] transition-colors duration-150 hover:text-white focus-visible:outline-[#8DA2C6]"
+                    className="inline-flex min-h-11 items-center py-1 text-[14px] text-[#C4D0E5] transition-colors duration-150 hover:text-white focus-visible:outline-[#8DA2C6] md:min-h-9"
                   >
                     {link.label}
                   </a>
@@ -70,9 +70,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/[0.08] pt-6 text-[13px] text-[#7F92B3] sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/[0.08] pt-6 text-center text-[13px] text-[#7F92B3] sm:flex-row sm:text-left">
           <p>© 2026 Preddiee. Semua hak dilindungi.</p>
-          <p className="font-mono text-[12px]">
+          <p className="text-balance font-mono text-[12px] sm:text-right">
             HRIS lengkap · Prediksi ketidakhadiran AI · Bisa custom
           </p>
         </div>

@@ -148,32 +148,38 @@ export function InteractiveWorkspace() {
               className="relative overflow-hidden rounded-[10px] border border-[#1E335A] bg-[#0B162C] p-4 sm:p-6"
             >
             <div className="relative z-10 flex flex-col">
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex rounded-[8px] border border-white/12 bg-[#11203B] p-1">
+              <div className="mb-4 flex flex-col items-start gap-3 sm:mb-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                <div className="grid w-full grid-cols-2 rounded-[8px] border border-white/12 bg-[#11203B] p-1 sm:inline-flex sm:w-auto">
                   <button
                     type="button"
                     onClick={() => setDeviceView("dashboard")}
                     className={cn(
-                      "inline-flex h-9 items-center gap-1.5 rounded-[4px] px-3.5 text-[12.5px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-[#8DA2C6]",
+                      "inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-[4px] px-2.5 text-[12px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-[#8DA2C6] sm:min-h-9 sm:px-3.5 sm:text-[12.5px]",
                       deviceView === "dashboard"
                         ? "bg-white text-foreground"
                         : "text-[#B5C2D9] hover:text-white"
                     )}
                   >
-                    <Monitor className="h-3.5 w-3.5" strokeWidth={1.85} />
+                    <Monitor
+                      className="h-3.5 w-3.5 shrink-0"
+                      strokeWidth={1.85}
+                    />
                     <span>Portal Admin HR</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setDeviceView("mobile")}
                     className={cn(
-                      "inline-flex h-9 items-center gap-1.5 rounded-[4px] px-3.5 text-[12.5px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-[#8DA2C6]",
+                      "inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-[4px] px-2.5 text-[12px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-[#8DA2C6] sm:min-h-9 sm:px-3.5 sm:text-[12.5px]",
                       deviceView === "mobile"
                         ? "bg-white text-foreground"
                         : "text-[#B5C2D9] hover:text-white"
                     )}
                   >
-                    <Smartphone className="h-3.5 w-3.5" strokeWidth={1.85} />
+                    <Smartphone
+                      className="h-3.5 w-3.5 shrink-0"
+                      strokeWidth={1.85}
+                    />
                     <span>Portal Karyawan</span>
                   </button>
                 </div>
@@ -184,7 +190,7 @@ export function InteractiveWorkspace() {
                 </span>
               </div>
 
-              <div className="flex min-h-[390px] items-center justify-center sm:min-h-[430px]">
+              <div className="flex min-h-0 items-center justify-center py-1 sm:min-h-[430px] sm:py-0">
                 <AnimatePresence mode="wait">
                   {deviceView === "dashboard" ? (
                     <motion.div

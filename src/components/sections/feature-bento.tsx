@@ -12,6 +12,7 @@ import {
   BENTO_FEATURES_RIGHT,
   type BentoFeature,
 } from "@/data/preddie";
+import { cn } from "@/lib/utils";
 
 const ICON_MAP = {
   smartphone: Smartphone,
@@ -52,20 +53,24 @@ export function FeatureBento() {
           <StaggerGroup
             stagger={0.09}
             delayChildren={0.06}
-            className="grid grid-cols-1 divide-y divide-brand/[0.11] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
           >
             {ALL_FEATURES.map((feature, index) => {
               const Icon = ICON_MAP[feature.icon];
               return (
                 <StaggerItem key={feature.id} y={34} className="h-full">
                   <div
-                    className={
-                      index === 0
-                        ? "flex h-full flex-col justify-between py-8 sm:pr-6 lg:pr-7"
-                        : index === ALL_FEATURES.length - 1
-                          ? "flex h-full flex-col justify-between py-8 sm:pl-6 lg:pl-7"
-                          : "flex h-full flex-col justify-between py-8 sm:px-6 lg:px-7"
-                    }
+                    className={cn(
+                      "flex h-full flex-col justify-between border-brand/[0.11] py-7 sm:py-8",
+                      index > 0 && "border-t",
+                      index === 0 && "sm:border-t-0 sm:pr-7 lg:pr-7",
+                      index === 1 &&
+                        "sm:border-t-0 sm:border-l sm:pl-7 lg:px-7",
+                      index === 2 &&
+                        "sm:border-t sm:pr-7 lg:border-t-0 lg:border-l lg:px-7",
+                      index === 3 &&
+                        "sm:border-t sm:border-l sm:pl-7 lg:border-t-0 lg:pl-7 lg:pr-0"
+                    )}
                   >
                     <div className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border border-brand/[0.12] bg-[#F5F7FA] text-brand">
                       <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />

@@ -99,7 +99,7 @@ export function Navbar() {
       <div className="mx-auto grid h-[72px] max-w-[1200px] grid-cols-[1fr_auto] items-center px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr]">
         <a
           href="#"
-          className="inline-flex h-10 items-center justify-self-start rounded-[5px] pr-2 transition-opacity duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline-[#8DA2C6]"
+          className="inline-flex h-11 items-center justify-self-start rounded-[5px] pr-2 transition-opacity duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline-[#8DA2C6]"
           aria-label="Kembali ke bagian atas beranda Preddiee"
         >
           <PreddieLogo size="sm" inverted />
@@ -145,7 +145,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-          className="inline-flex h-10 w-10 items-center justify-center justify-self-end rounded-[6px] border border-white/15 bg-white/[0.07] text-white transition-[background-color,transform] duration-150 hover:bg-white/[0.12] active:scale-[0.96] focus-visible:outline-[#8DA2C6] md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center justify-self-end rounded-[6px] border border-white/15 bg-white/[0.07] text-white transition-[background-color,transform] duration-150 hover:bg-white/[0.12] active:scale-[0.96] focus-visible:outline-[#8DA2C6] md:hidden"
         >
           {mobileOpen ? (
             <X className="h-5 w-5" strokeWidth={1.8} />

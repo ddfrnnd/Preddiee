@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   motion,
@@ -17,6 +17,15 @@ import { ActionButton } from "@/components/ui/action-button";
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -119,18 +128,28 @@ export function Hero() {
               perusahaan Anda.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <ActionButton href="#kontak-demo" variant="light" icon="plus">
+            <div className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+              <ActionButton
+                href="#kontak-demo"
+                variant="light"
+                icon="plus"
+                className="w-full sm:w-auto"
+              >
                 Jadwalkan demo
               </ActionButton>
-              <ActionButton href="#workspace" variant="ghost-dark" icon="arrow">
+              <ActionButton
+                href="#workspace"
+                variant="ghost-dark"
+                icon="arrow"
+                className="w-full sm:w-auto"
+              >
                 Lihat tampilan aplikasi
               </ActionButton>
             </div>
           </motion.div>
         </div>
 
-        {/* Hero Product Stage: Non-overlapping Side-by-Side Web Dashboard + Mobile Portal with Differential Scroll Depth */}
+        {/* Hero Product Stage: Non-overlapping Side-by-Side Web Dashboard + Mobile Portal with Desktop Differential Depth */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 38, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -139,17 +158,17 @@ export function Hero() {
             delay: 0.2,
             ease: EASE_EDITORIAL,
           }}
-          className="mt-12 grid grid-cols-1 items-end gap-8 sm:mt-14 lg:grid-cols-[1fr_244px] lg:gap-6"
+          className="mt-10 grid grid-cols-1 items-end gap-6 sm:mt-14 sm:gap-8 lg:grid-cols-[1fr_244px] lg:gap-6"
         >
           <motion.div
-            style={{ y: dashboardY }}
+            style={isDesktop && !prefersReduced ? { y: dashboardY } : undefined}
             className="will-change-transform"
           >
             <HrisDashboardMockup activeModule="overview" priority tone="dark" />
           </motion.div>
 
           <motion.div
-            style={{ y: mobileY }}
+            style={isDesktop && !prefersReduced ? { y: mobileY } : undefined}
             className="flex justify-center will-change-transform lg:justify-end"
           >
             <HrisMobileMockup activeModule="ess-home" priority />
