@@ -77,8 +77,9 @@ export function Hero() {
             src="/images/hero-architecture.jpg"
             alt=""
             fill
-            unoptimized
             priority
+            quality={80}
+            sizes="100vw"
             className="object-cover object-center opacity-55 select-none"
           />
         </motion.div>

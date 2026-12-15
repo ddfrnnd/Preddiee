@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { MotionProvider } from "@/components/motion/motion-provider";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,14 +20,45 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Preddiee — Software HRIS Indonesia dengan prediksi AI, bisa custom",
-    template: "%s | Preddiee",
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Software HRIS untuk kelola absensi, shift, cuti, lembur, dan payroll PPh 21 TER serta BPJS. Dilengkapi prediksi ketidakhadiran AI dan bisa dikustomisasi sesuai kebutuhan perusahaan.",
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/mockups/web-dashboard.png",
+        width: 1579,
+        height: 999,
+        alt: "Tampilan Dashboard Portal Admin HR Preddiee",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/mockups/web-dashboard.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   icons: {
-    icon: "/favicon.svg",
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: "/logo-preddie.png",
   },
 };
 

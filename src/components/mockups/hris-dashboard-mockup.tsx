@@ -84,7 +84,7 @@ export function HrisDashboardMockup({
               src={screen.src}
               alt={screen.alt}
               fill
-              unoptimized
+              quality={90}
               priority={priority}
               sizes={
                 compact

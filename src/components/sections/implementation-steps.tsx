@@ -107,7 +107,7 @@ export function ImplementationSteps() {
               src="/images/architecture-corner.jpg"
               alt="Arsitektur kaca korporat modern melambangkan sistem HRIS yang terstruktur dan dapat disesuaikan"
               fill
-              unoptimized
+              quality={80}
               sizes="(max-width: 1024px) 100vw, 540px"
               className="object-cover object-center"
             />

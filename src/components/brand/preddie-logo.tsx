@@ -42,7 +42,6 @@ export function PreddieLogo({
           alt="Logo Preddiee"
           width={imgSize}
           height={imgSize}
-          unoptimized
           className={cn(
             "block object-contain",
             inverted ? "brightness-0 invert" : ""

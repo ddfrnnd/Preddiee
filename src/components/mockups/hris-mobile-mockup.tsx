@@ -86,7 +86,7 @@ export function HrisMobileMockup({
                 src={screen.src}
                 alt={screen.alt}
                 fill
-                unoptimized
+                quality={90}
                 priority={priority}
                 sizes="260px"
                 className="object-cover object-top"

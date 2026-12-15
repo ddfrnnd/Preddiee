@@ -154,7 +154,8 @@ export function ClosingCta() {
             src="/images/cta-architecture.jpg"
             alt=""
             fill
-            unoptimized
+            quality={80}
+            sizes="100vw"
             className="object-cover object-center opacity-45 select-none"
           />
         </motion.div>
@@ -312,6 +313,8 @@ export function ClosingCta() {
                       id="demo-name"
                       type="text"
                       required
+                      maxLength={100}
+                      autoComplete="name"
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={
                         errors.name ? "demo-name-error" : undefined
@@ -346,6 +349,8 @@ export function ClosingCta() {
                       id="demo-email"
                       type="email"
                       required
+                      maxLength={120}
+                      autoComplete="email"
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={
                         errors.email ? "demo-email-error" : undefined
@@ -382,6 +387,8 @@ export function ClosingCta() {
                       id="demo-company"
                       type="text"
                       required
+                      maxLength={120}
+                      autoComplete="organization"
                       aria-invalid={Boolean(errors.company)}
                       aria-describedby={
                         errors.company ? "demo-company-error" : undefined
