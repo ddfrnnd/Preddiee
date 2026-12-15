@@ -10,9 +10,10 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { Check, CheckCircle2, Copy, Mail } from "lucide-react";
+import { Check, CheckCircle2, Copy, MessageCircle } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { ActionButton } from "@/components/ui/action-button";
+import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/lib/site";
 
 interface FormErrors {
   name?: string;
@@ -77,6 +78,25 @@ export function ClosingCta() {
     });
   };
 
+  const buildSummaryText = (
+    nama: string,
+    emailKerja: string,
+    perusahaan: string,
+    paket: string
+  ) =>
+    `Halo tim Preddiee,\n\nSaya ingin menjadwalkan sesi demo HRIS dengan rincian berikut:\n- Nama: ${nama}\n- Email kerja: ${emailKerja}\n- Perusahaan/Instansi: ${perusahaan}\n- Paket diminati: ${paket}\n\nTerima kasih.`;
+
+  const summaryText = buildSummaryText(
+    name.trim(),
+    email.trim(),
+    company.trim(),
+    scope
+  );
+
+  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    summaryText
+  )}`;
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors: FormErrors = {};
@@ -107,22 +127,26 @@ export function ClosingCta() {
     setCopied(false);
     setCopyError(false);
     setSubmitted(true);
+
+    const nextText = buildSummaryText(
+      name.trim(),
+      trimmedEmail,
+      company.trim(),
+      scope
+    );
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(nextText)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
-
-  const summaryText = `Halo tim Preddiee,\n\nSaya ingin menjadwalkan sesi demo dengan rincian berikut:\n- Nama: ${name.trim()}\n- Email kerja: ${email.trim()}\n- Perusahaan/Instansi: ${company.trim()}\n- Paket diminati: ${scope}\n\nTerima kasih.`;
-
-  const fullSummaryText = `Tujuan: demo@preddiee.id\nSubjek: Permintaan demo Preddiee — ${company.trim()}\n\n${summaryText}`;
-
-  const mailtoHref = `mailto:demo@preddiee.id?subject=${encodeURIComponent(
-    `Permintaan demo Preddiee — ${company.trim()}`
-  )}&body=${encodeURIComponent(summaryText)}`;
 
   const handleCopySummary = async () => {
     try {
       if (!navigator.clipboard?.writeText) {
         throw new Error("Clipboard unavailable");
       }
-      await navigator.clipboard.writeText(fullSummaryText);
+      await navigator.clipboard.writeText(summaryText);
       setCopyError(false);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2400);
@@ -210,32 +234,33 @@ export function ClosingCta() {
                   <CheckCircle2 className="h-5 w-5" strokeWidth={2} />
                 </div>
                 <h3 className="mt-4 text-[20px] font-medium tracking-[-0.02em] text-foreground">
-                  Ringkasan demo siap dikirim
+                  Pesan demo siap dikirim ke WhatsApp
                 </h3>
                 <p className="mx-auto mt-2 max-w-[490px] text-[14.5px] leading-relaxed text-ink-secondary">
-                  Data untuk{" "}
+                  Rincian untuk{" "}
                   <span className="font-medium text-foreground">{name}</span> (
                   <span className="font-medium text-foreground">{company}</span>{" "}
                   · <span className="font-medium text-foreground">{scope}</span>
-                  ) sudah disiapkan. Kirim langsung lewat aplikasi email Anda
-                  atau salin ringkasan untuk dikirim ke{" "}
+                  ) sudah disiapkan untuk WhatsApp{" "}
                   <span className="font-medium text-foreground">
-                    demo@preddiee.id
+                    {WHATSAPP_DISPLAY}
                   </span>
-                  .
+                  . Jika WhatsApp belum terbuka otomatis, klik tombol di bawah.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
                   <a
-                    href={mailtoHref}
-                    className="inline-flex h-11 items-center gap-2 rounded-[6px] bg-brand px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98]"
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-[6px] bg-brand px-5 text-[14px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98]"
                   >
-                    <Mail className="h-4 w-4" strokeWidth={1.9} />
-                    <span>Kirim lewat email</span>
+                    <MessageCircle className="h-4 w-4" strokeWidth={1.9} />
+                    <span>Buka WhatsApp</span>
                   </a>
                   <button
                     type="button"
                     onClick={handleCopySummary}
-                    className="inline-flex h-11 items-center gap-2 rounded-[6px] border border-brand/[0.15] bg-[#F5F7FA] px-4 text-[14px] font-medium text-foreground transition-[background-color,border-color,transform] duration-150 hover:bg-[#EAEFF7] active:scale-[0.98]"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-[6px] border border-brand/[0.15] bg-[#F5F7FA] px-4 text-[14px] font-medium text-foreground transition-[background-color,border-color,transform] duration-150 hover:bg-[#EAEFF7] active:scale-[0.98]"
                   >
                     {copied ? (
                       <>
@@ -243,12 +268,12 @@ export function ClosingCta() {
                           className="h-4 w-4 text-[#2F7D5B]"
                           strokeWidth={2.2}
                         />
-                        <span>Ringkasan tersalin</span>
+                        <span>Pesan tersalin</span>
                       </>
                     ) : (
                       <>
                         <Copy className="h-4 w-4" strokeWidth={1.9} />
-                        <span>Salin ringkasan</span>
+                        <span>Salin pesan</span>
                       </>
                     )}
                   </button>
@@ -258,7 +283,7 @@ export function ClosingCta() {
                       setSubmitted(false);
                       setCopyError(false);
                     }}
-                    className="inline-flex h-11 items-center rounded-[6px] px-4 text-[14px] font-medium text-ink-secondary transition-[color,background-color,transform] duration-150 hover:bg-[#F5F7FA] hover:text-foreground active:scale-[0.98]"
+                    className="inline-flex min-h-11 items-center rounded-[6px] px-4 text-[14px] font-medium text-ink-secondary transition-[color,background-color,transform] duration-150 hover:bg-[#F5F7FA] hover:text-foreground active:scale-[0.98]"
                   >
                     Ubah data
                   </button>
@@ -269,15 +294,15 @@ export function ClosingCta() {
                     className="mx-auto mt-5 max-w-[520px] rounded-[6px] border border-[#C63951]/25 bg-[#FDECEF]/60 p-3.5 text-left"
                   >
                     <p className="text-[13px] font-medium text-[#8C1E32]">
-                      Gagal menyalin otomatis. Salin ringkasan di bawah secara
-                      manual atau klik &ldquo;Kirim lewat email&rdquo;.
+                      Gagal menyalin otomatis. Salin pesan di bawah secara
+                      manual atau klik &ldquo;Buka WhatsApp&rdquo;.
                     </p>
                     <textarea
                       readOnly
                       rows={6}
-                      value={fullSummaryText}
+                      value={summaryText}
                       onFocus={(e) => e.currentTarget.select()}
-                      aria-label="Ringkasan permintaan demo untuk disalin manual"
+                      aria-label="Pesan permintaan demo untuk disalin manual"
                       className="mt-2.5 w-full resize-none rounded-[5px] border border-brand/[0.15] bg-white p-2.5 font-mono text-[12px] leading-relaxed text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
                     />
                   </div>
@@ -440,15 +465,15 @@ export function ClosingCta() {
 
                 <div className="flex flex-col items-center justify-between gap-4 border-t border-brand/[0.11] pt-4 sm:flex-row">
                   <p className="text-[12.5px] text-ink-muted">
-                    Mencakup sesi demo Portal Admin HR dan Portal Karyawan.
+                    Pesan demo disiapkan otomatis untuk dikirim ke WhatsApp.
                   </p>
                   <ActionButton
                     type="submit"
                     variant="dark"
-                    icon="plus"
+                    icon="arrow"
                     className="w-full sm:w-auto"
                   >
-                    Siapkan ringkasan demo
+                    Lanjutkan ke WhatsApp
                   </ActionButton>
                 </div>
               </motion.form>
