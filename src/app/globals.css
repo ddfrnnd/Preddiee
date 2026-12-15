@@ -110,6 +110,52 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
+/* Crisp architectural range slider for calculator */
+.preddie-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+}
+
+.preddie-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgba(20, 37, 68, 0.18);
+  border-radius: 1px;
+}
+
+.preddie-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -7px;
+  border-radius: 4px;
+  background: #142544;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(11, 22, 44, 0.35);
+  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.preddie-range:active::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+
+.preddie-range::-moz-range-track {
+  height: 2px;
+  background: rgba(20, 37, 68, 0.18);
+  border-radius: 1px;
+}
+
+.preddie-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: #142544;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(11, 22, 44, 0.35);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

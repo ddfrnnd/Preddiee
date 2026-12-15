@@ -69,21 +69,76 @@ export const BENTO_FEATURES_RIGHT: BentoFeature[] = [
 export const WORKFLOW_STEPS = [
   {
     number: "1",
-    title: "Sesuaikan dengan aturan perusahaan",
+    duration: "Hari 1–2",
+    title: "Migrasi data & penyesuaian aturan",
     description:
-      "Atur struktur departemen, pola shift, lokasi absen GPS, komponen payroll, dan alur persetujuan sesuai kebijakan internal Anda.",
+      "Tim kami membantu impor data karyawan dari Excel sekaligus menyusun struktur departemen, pola shift, radius GPS, komponen payroll, dan alur persetujuan Anda.",
   },
   {
     number: "2",
-    title: "Jalankan absensi, cuti, dan payroll",
+    duration: "Hari 3–5",
+    title: "Uji coba di satu departemen",
     description:
-      "Karyawan absen dan mengajukan cuti atau lembur lewat HP. Data langsung masuk ke rekap HR dan terhitung otomatis saat jadwal gajian tiba.",
+      "Karyawan langsung mencoba absen GPS, foto selfie, dan pengajuan cuti atau lembur lewat browser HP tanpa unduh aplikasi, sambil tim HR menguji persetujuan.",
   },
   {
     number: "3",
-    title: "Antisipasi absen lebih cepat dengan AI",
+    duration: "Minggu 2",
+    title: "Go-live payroll & prediksi AI",
     description:
-      "AI membaca riwayat kehadiran untuk menampilkan karyawan dan departemen berisiko absen dalam 7 hari ke depan sebelum operasional terganggu.",
+      "Jalankan perhitungan payroll PPh 21 TER dan BPJS untuk seluruh karyawan, lalu aktifkan prediksi ketidakhadiran AI untuk memantau risiko kekosongan shift.",
+  },
+];
+
+export interface CustomScenario {
+  id: string;
+  sector: string;
+  challenge: string;
+  solution: string;
+  tags: string[];
+  icon: "factory" | "store" | "truck" | "building";
+}
+
+export const CUSTOM_SCENARIOS: CustomScenario[] = [
+  {
+    id: "manufaktur",
+    sector: "Manufaktur & pabrik",
+    challenge:
+      "Pola 3 shift bergilir, potongan keterlambatan bertingkat, dan premi hadir penuh sering membuat rekap Excel rawan salah hitung.",
+    solution:
+      "Aturan grup shift, toleransi telat, potongan otomatis, hingga premi kehadiran diset langsung ke rumus payroll dan dipantau prediksi ketidakhadiran AI.",
+    tags: ["Multi-shift 24 jam", "Denda bertingkat", "Premi hadir"],
+    icon: "factory",
+  },
+  {
+    id: "ritel",
+    sector: "Ritel, F&B & multi-cabang",
+    challenge:
+      "Karyawan tersebar di banyak outlet dengan jadwal tukar shift dinamis sehingga absensi sulit diawasi dari kantor pusat.",
+    solution:
+      "Tetapkan radius lokasi GPS khusus tiap cabang, atur persetujuan berjenjang per kepala gerai, dan gabungkan rekap lembur otomatis ke payroll pusat.",
+    tags: ["Radius GPS per cabang", "Tukar shift", "Rekap terpusat"],
+    icon: "store",
+  },
+  {
+    id: "logistik",
+    sector: "Logistik & gudang",
+    challenge:
+      "Jadwal lembur operasional malam, koreksi absen petugas lapangan, dan ratusan kontrak PKWT sering tercecer di catatan terpisah.",
+    solution:
+      "Pengajuan lembur dan koreksi absen diproses lewat Portal Karyawan dengan verifikasi kepala departemen serta pengingat jatuh tempo kontrak PKWT.",
+    tags: ["Shift malam", "Koreksi lapangan", "Pengingat PKWT"],
+    icon: "truck",
+  },
+  {
+    id: "perkantoran",
+    sector: "Perkantoran & jasa",
+    challenge:
+      "Tunjangan berbasis jabatan, cuti prorata karyawan baru, dan format file transfer bank internal tidak cocok dengan template HRIS kaku.",
+    solution:
+      "Komponen tunjangan, aturan prorata, hak akses per departemen, hingga format ekspor transfer bank dan laporan Excel disesuaikan mengikuti SOP Anda.",
+    tags: ["Komponen gaji custom", "Cuti prorata", "Ekspor bank & Excel"],
+    icon: "building",
   },
 ];
 
@@ -377,7 +432,8 @@ export const FOOTER_LINKS = {
   platform: [
     { label: "Tampilan aplikasi", href: "#workspace" },
     { label: "Prediksi ketidakhadiran AI", href: "#evaluasi-ai" },
-    { label: "Ekosistem modul", href: "#arsitektur" },
+    { label: "Skenario kustomisasi", href: "#kustomisasi" },
+    { label: "Estimasi hemat waktu", href: "#kalkulator" },
   ],
   solusi: [
     { label: "Fitur utama HRIS", href: "#fitur" },
@@ -385,7 +441,7 @@ export const FOOTER_LINKS = {
     { label: "Hak akses & peran", href: "#peran" },
   ],
   informasi: [
-    { label: "Cara kerja", href: "#implementasi" },
+    { label: "Alur implementasi", href: "#implementasi" },
     { label: "Pilihan paket", href: "#harga" },
     { label: "Pertanyaan umum (FAQ)", href: "#faq" },
     { label: "Jadwalkan demo", href: "#kontak-demo" },

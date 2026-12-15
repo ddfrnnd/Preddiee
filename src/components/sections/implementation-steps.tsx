@@ -38,14 +38,14 @@ export function ImplementationSteps() {
           <div>
             <ScrollReveal variant="mask-rise">
               <h2 className="text-balance text-[2rem] leading-[1.08] font-normal tracking-[-0.03em] text-foreground sm:text-[2.75rem] lg:text-[3rem]">
-                Kelola HR lebih rapi dalam 3 langkah sederhana.
+                Mulai pakai tanpa mengganggu operasional harian.
               </h2>
             </ScrollReveal>
             <ScrollReveal variant="rise" delay={0.08}>
               <p className="mt-4 max-w-[490px] text-[15.5px] leading-[1.6] text-ink-secondary">
-                Tidak perlu repot rekap manual antar spreadsheet. Semua data
-                absensi, pengajuan, payroll, dan prediksi AI langsung terhubung
-                sesuai alur kerja perusahaan Anda.
+                Tidak perlu input ulang satu per satu. Tim kami mendampingi
+                migrasi data dari Excel hingga seluruh departemen siap memakai
+                absensi, payroll, dan prediksi AI.
               </p>
             </ScrollReveal>
 
@@ -78,9 +78,14 @@ export function ImplementationSteps() {
                         0{step.number}
                       </span>
                       <div>
-                        <h3 className="text-[18px] font-medium tracking-[-0.02em] text-foreground">
-                          {step.title}
-                        </h3>
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <h3 className="text-[18px] font-medium tracking-[-0.02em] text-foreground">
+                            {step.title}
+                          </h3>
+                          <span className="font-mono text-[11.5px] text-ink-muted">
+                            {step.duration}
+                          </span>
+                        </div>
                         <p className="mt-1.5 text-[14.5px] leading-[1.6] text-ink-secondary">
                           {step.description}
                         </p>

@@ -21,6 +21,12 @@ interface FormErrors {
   company?: string;
 }
 
+interface PlanSelectPayload {
+  scope?: string;
+  employeeCount?: number;
+  workPattern?: string;
+}
+
 export function ClosingCta() {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
@@ -30,6 +36,7 @@ export function ClosingCta() {
   const [scope, setScope] = useState(
     "HRIS + Prediksi AI (Paket lengkap & custom)"
   );
+  const [teamNote, setTeamNote] = useState<string>("");
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
@@ -57,9 +64,21 @@ export function ClosingCta() {
 
   useEffect(() => {
     const onSelectPlan = (event: Event) => {
-      const detail = (event as CustomEvent<string>).detail;
+      const detail = (event as CustomEvent<string | PlanSelectPayload>).detail;
       if (typeof detail === "string" && detail) {
         setScope(detail);
+        setSubmitted(false);
+        setCopyError(false);
+      } else if (detail && typeof detail === "object") {
+        if (detail.scope) setScope(detail.scope);
+        if (detail.employeeCount) {
+          const patternText = detail.workPattern
+            ? ` (${detail.workPattern})`
+            : "";
+          setTeamNote(
+            `~${detail.employeeCount.toLocaleString("id-ID")} karyawan${patternText}`
+          );
+        }
         setSubmitted(false);
         setCopyError(false);
       }
@@ -82,15 +101,19 @@ export function ClosingCta() {
     nama: string,
     emailKerja: string,
     perusahaan: string,
-    paket: string
+    paket: string,
+    estimasiTim: string
   ) =>
-    `Halo tim Preddiee,\n\nSaya ingin menjadwalkan sesi demo HRIS dengan rincian berikut:\n- Nama: ${nama}\n- Email kerja: ${emailKerja}\n- Perusahaan/Instansi: ${perusahaan}\n- Paket diminati: ${paket}\n\nTerima kasih.`;
+    `Halo tim Preddiee,\n\nSaya ingin menjadwalkan sesi demo HRIS dengan rincian berikut:\n- Nama: ${nama}\n- Email kerja: ${emailKerja}\n- Perusahaan/Instansi: ${perusahaan}\n- Paket diminati: ${paket}${
+      estimasiTim ? `\n- Perkiraan tim: ${estimasiTim}` : ""
+    }\n\nTerima kasih.`;
 
   const summaryText = buildSummaryText(
     name.trim(),
     email.trim(),
     company.trim(),
-    scope
+    scope,
+    teamNote
   );
 
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -132,7 +155,8 @@ export function ClosingCta() {
       name.trim(),
       trimmedEmail,
       company.trim(),
-      scope
+      scope,
+      teamNote
     );
     window.open(
       `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(nextText)}`,
@@ -462,6 +486,24 @@ export function ClosingCta() {
                     </select>
                   </div>
                 </div>
+
+                {teamNote && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-[6px] border border-brand/[0.12] bg-[#F5F7FA] px-3.5 py-2.5 text-[13px] text-ink-secondary">
+                    <span>
+                      Perkiraan dari kalkulator:{" "}
+                      <strong className="font-medium text-foreground">
+                        {teamNote}
+                      </strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setTeamNote("")}
+                      className="inline-flex min-h-8 items-center rounded-[4px] px-2 text-[12px] font-medium text-ink-muted transition-colors hover:bg-brand/[0.08] hover:text-foreground"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                )}
 
                 <div className="flex flex-col items-center justify-between gap-4 border-t border-brand/[0.11] pt-4 sm:flex-row">
                   <p className="text-[12.5px] text-ink-muted">
