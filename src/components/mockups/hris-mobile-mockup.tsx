@@ -19,23 +19,23 @@ const MOBILE_SCREEN_BY_MODULE: Record<
   }
 > = {
   "ess-home": {
-    src: "/mockups/mobile-home.png",
+    src: "/mockups/mobile-home.webp",
     alt: "Tampilan asli Beranda Portal Karyawan Preddiee dengan kartu absen masuk, layanan cuti, lembur, slip gaji, dan tombol absen utama",
   },
   absensi: {
-    src: "/mockups/mobile-attendance.png",
+    src: "/mockups/mobile-attendance.webp",
     alt: "Tampilan asli halaman Absen Harian Portal Karyawan Preddiee dengan kamera selfie langsung dan verifikasi lokasi GPS",
   },
   prediksi: {
-    src: "/mockups/mobile-history.png",
+    src: "/mockups/mobile-history.webp",
     alt: "Tampilan asli halaman Riwayat Absensi bulanan Portal Karyawan Preddiee dengan grafik mingguan dan daftar kehadiran harian",
   },
   payroll: {
-    src: "/mockups/mobile-announcements.png",
+    src: "/mockups/mobile-announcements.webp",
     alt: "Tampilan asli halaman Pengumuman dan informasi karyawan di Portal Karyawan Preddiee",
   },
   approval: {
-    src: "/mockups/mobile-requests.png",
+    src: "/mockups/mobile-requests.webp",
     alt: "Tampilan asli halaman Pengajuan Cuti, Lembur, dan Koreksi Absen di Portal Karyawan Preddiee",
   },
 };
@@ -86,7 +86,7 @@ export function HrisMobileMockup({
                 src={screen.src}
                 alt={screen.alt}
                 fill
-                quality={90}
+                unoptimized
                 priority={priority}
                 sizes="260px"
                 className="object-cover object-top"

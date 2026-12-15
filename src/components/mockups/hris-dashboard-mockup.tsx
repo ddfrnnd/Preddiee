@@ -21,23 +21,23 @@ const SCREEN_BY_MODULE: Record<
   }
 > = {
   overview: {
-    src: "/mockups/web-dashboard.png",
+    src: "/mockups/web-dashboard.webp",
     alt: "Tampilan asli Dashboard Portal Admin HR Preddiee dengan 534 karyawan aktif, ringkasan penggajian, tren kehadiran 30 hari, dan komposisi kehadiran hari ini",
   },
   absensi: {
-    src: "/mockups/web-shifts.png",
+    src: "/mockups/web-shifts.webp",
     alt: "Tampilan asli halaman Jadwal Shift dan pengaturan absensi Portal Admin HR Preddiee",
   },
   prediksi: {
-    src: "/mockups/web-predictions.png",
+    src: "/mockups/web-predictions.webp",
     alt: "Tampilan asli halaman Prediksi Ketidakhadiran Portal Admin HR Preddiee dengan peta risiko departemen dan daftar karyawan",
   },
   payroll: {
-    src: "/mockups/web-payroll.png",
+    src: "/mockups/web-payroll.webp",
     alt: "Tampilan asli halaman Penggajian Portal Admin HR Preddiee dengan ringkasan gaji bersih, bruto, potongan BPJS dan pajak, serta ekspor bank",
   },
   approval: {
-    src: "/mockups/web-employees.png",
+    src: "/mockups/web-employees.webp",
     alt: "Tampilan asli halaman Data Karyawan Portal Admin HR Preddiee dengan daftar 1.080 karyawan, status kontrak PKWT, dan shift",
   },
 };
@@ -63,7 +63,7 @@ export function HrisDashboardMockup({
       )}
     >
       {/* Real High-DPI Product Screenshot Stage */}
-      <div className="relative aspect-[1579/999] w-full overflow-hidden bg-[#F8FAFC]">
+      <div className="relative aspect-[1561/999] w-full overflow-hidden bg-[#F8FAFC]">
         <AnimatePresence mode="wait">
           <motion.div
             key={screen.src}
@@ -84,7 +84,7 @@ export function HrisDashboardMockup({
               src={screen.src}
               alt={screen.alt}
               fill
-              quality={90}
+              unoptimized
               priority={priority}
               sizes={
                 compact

@@ -39,9 +39,9 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/mockups/web-dashboard.png",
-        width: 1579,
-        height: 999,
+        url: "/og-dashboard.png",
+        width: 1200,
+        height: 630,
         alt: "Tampilan Dashboard Portal Admin HR Preddiee",
       },
     ],
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/mockups/web-dashboard.png"],
+    images: ["/og-dashboard.png"],
   },
   robots: {
     index: true,
