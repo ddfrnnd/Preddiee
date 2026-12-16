@@ -1,6 +1,16 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import {
+  Children,
+  cloneElement,
+  createContext,
+  isValidElement,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   motion,
   useReducedMotion,
@@ -8,7 +18,6 @@ import {
   useSpring,
   useTransform,
   type Transition,
-  type Variants,
 } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -22,11 +31,26 @@ export const SPRING_SMOOTH: Transition = {
   ease: EASE_EDITORIAL,
 };
 
+/** Safe viewport margin across both tall desktop screens and compact mobile toolbars */
 export const VIEWPORT_REVEAL = {
   once: true,
   amount: "some" as const,
-  margin: "0px 0px -88px 0px",
+  margin: "0px 0px -56px 0px",
 };
+
+function useIsWideViewport() {
+  const [isWide, setIsWide] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => setIsWide(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  return isWide;
+}
 
 export type RevealVariant =
   | "rise"
@@ -50,16 +74,16 @@ interface ScrollRevealProps {
 }
 
 const INITIAL_MAP = {
-  rise: { opacity: 0, y: 36 },
+  rise: { opacity: 0, y: 34 },
   "mask-rise": {
     opacity: 0,
-    y: 28,
-    clipPath: "inset(-10% -4% 100% -4%)",
+    y: 26,
+    clipPath: "inset(0% 0% 100% 0%)",
   },
-  "blur-rise": { opacity: 0, y: 30, filter: "blur(4px)" },
-  scale: { opacity: 0, y: 40, scale: 0.955 },
-  "slide-left": { opacity: 0, x: -32, y: 14 },
-  "slide-right": { opacity: 0, x: 32, y: 14 },
+  "blur-rise": { opacity: 0, y: 28, filter: "blur(4px)" },
+  scale: { opacity: 0, y: 36, scale: 0.96 },
+  "slide-left": { opacity: 0, x: -30, y: 12 },
+  "slide-right": { opacity: 0, x: 30, y: 12 },
   "corner-tl": { opacity: 0, x: -24, y: -16, scale: 0.97 },
   "corner-bl": { opacity: 0, x: -24, y: 20, scale: 0.97 },
   "corner-tr": { opacity: 0, x: 24, y: -16, scale: 0.97 },
@@ -71,7 +95,7 @@ const VISIBLE_MAP = {
   "mask-rise": {
     opacity: 1,
     y: 0,
-    clipPath: "inset(-10% -4% -18% -4%)",
+    clipPath: "inset(0% 0% 0% 0%)",
   },
   "blur-rise": { opacity: 1, y: 0, filter: "blur(0px)" },
   scale: { opacity: 1, y: 0, scale: 1 },
@@ -87,23 +111,29 @@ export function ScrollReveal({
   children,
   variant = "rise",
   delay = 0,
-  duration = 0.68,
+  duration = 0.66,
   once = true,
   className,
 }: ScrollRevealProps) {
   const prefersReduced = useReducedMotion();
+  const isWide = useIsWideViewport();
+  const isMask = variant === "mask-rise";
 
   return (
     <motion.div
-      initial={prefersReduced ? false : INITIAL_MAP[variant]}
-      whileInView={VISIBLE_MAP[variant]}
-      viewport={{ once, amount: "some", margin: "0px 0px -88px 0px" }}
+      initial={prefersReduced ? { opacity: 0 } : INITIAL_MAP[variant]}
+      whileInView={prefersReduced ? { opacity: 1 } : VISIBLE_MAP[variant]}
+      viewport={{ once, amount: "some", margin: "0px 0px -56px 0px" }}
       transition={{
-        duration: prefersReduced ? 0 : duration,
+        duration: prefersReduced ? 0.35 : duration,
         ease: EASE_EDITORIAL,
-        delay: prefersReduced ? 0 : delay,
+        delay: prefersReduced ? 0 : isWide ? delay : Math.min(delay, 0.06),
       }}
-      className={cn("will-change-transform", className)}
+      className={cn(
+        "will-change-transform",
+        isMask && "pb-[0.14em] -mb-[0.14em]",
+        className
+      )}
     >
       {children}
     </motion.div>
@@ -122,11 +152,11 @@ export function ScrollLine({ className, delay = 0 }: ScrollLineProps) {
   return (
     <motion.div
       aria-hidden="true"
-      initial={prefersReduced ? false : { scaleX: 0, opacity: 0.4 }}
-      whileInView={{ scaleX: 1, opacity: 1 }}
+      initial={prefersReduced ? { opacity: 0 } : { scaleX: 0, opacity: 0.4 }}
+      whileInView={prefersReduced ? { opacity: 1 } : { scaleX: 1, opacity: 1 }}
       viewport={VIEWPORT_REVEAL}
       transition={{
-        duration: prefersReduced ? 0 : 0.78,
+        duration: prefersReduced ? 0.3 : 0.76,
         ease: EASE_EDITORIAL,
         delay: prefersReduced ? 0 : delay,
       }}
@@ -135,43 +165,62 @@ export function ScrollLine({ className, delay = 0 }: ScrollLineProps) {
   );
 }
 
+interface StaggerContextValue {
+  stagger: number;
+  delayChildren: number;
+  once: boolean;
+  columns: number;
+  isWide: boolean;
+}
+
+const StaggerContext = createContext<StaggerContextValue>({
+  stagger: 0.08,
+  delayChildren: 0.04,
+  once: true,
+  columns: 4,
+  isWide: false,
+});
+
 interface StaggerGroupProps {
   children: ReactNode;
   className?: string;
   stagger?: number;
   delayChildren?: number;
   once?: boolean;
+  /** Number of columns on desktop to cap horizontal row stagger */
+  columns?: number;
 }
 
+/**
+ * Responsive scroll stagger container.
+ * Each StaggerItem observes its own viewport entry so stacked mobile cards
+ * never finish animating off-screen, while desktop rows still cascade smoothly.
+ */
 export function StaggerGroup({
   children,
   className,
   stagger = 0.08,
-  delayChildren = 0.05,
+  delayChildren = 0.04,
   once = true,
+  columns = 4,
 }: StaggerGroupProps) {
-  const prefersReduced = useReducedMotion();
+  const isWide = useIsWideViewport();
 
-  const containerVariants: Variants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: prefersReduced ? 0 : stagger,
-        delayChildren: prefersReduced ? 0 : delayChildren,
-      },
-    },
-  };
+  let itemIndex = 0;
+  const indexedChildren = Children.map(children, (child) => {
+    if (isValidElement<{ _staggerIndex?: number }>(child)) {
+      const idx = itemIndex++;
+      return cloneElement(child, { _staggerIndex: idx });
+    }
+    return child;
+  });
 
   return (
-    <motion.div
-      variants={containerVariants}
-      initial={prefersReduced ? "visible" : "hidden"}
-      whileInView="visible"
-      viewport={{ once, amount: "some", margin: "0px 0px -88px 0px" }}
-      className={className}
+    <StaggerContext.Provider
+      value={{ stagger, delayChildren, once, columns, isWide }}
     >
-      {children}
-    </motion.div>
+      <div className={className}>{indexedChildren}</div>
+    </StaggerContext.Provider>
   );
 }
 
@@ -182,6 +231,8 @@ interface StaggerItemProps {
   x?: number;
   scale?: number;
   duration?: number;
+  /** @internal injected automatically by StaggerGroup */
+  _staggerIndex?: number;
 }
 
 export function StaggerItem({
@@ -191,26 +242,30 @@ export function StaggerItem({
   x = 0,
   scale = 0.97,
   duration = 0.62,
+  _staggerIndex = 0,
 }: StaggerItemProps) {
   const prefersReduced = useReducedMotion();
+  const { stagger, delayChildren, once, columns, isWide } =
+    useContext(StaggerContext);
 
-  const itemVariants: Variants = {
-    hidden: prefersReduced ? { opacity: 1 } : { opacity: 0, y, x, scale },
-    visible: {
-      opacity: 1,
-      y: 0,
-      x: 0,
-      scale: 1,
-      transition: {
-        duration: prefersReduced ? 0 : duration,
-        ease: EASE_EDITORIAL,
-      },
-    },
-  };
+  const rowOffset = columns > 1 ? _staggerIndex % columns : 0;
+  const computedDelay =
+    !prefersReduced && isWide && columns > 1
+      ? delayChildren + rowOffset * stagger
+      : 0;
 
   return (
     <motion.div
-      variants={itemVariants}
+      initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y, x, scale }}
+      whileInView={
+        prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0, x: 0, scale: 1 }
+      }
+      viewport={{ once, amount: "some", margin: "0px 0px -56px 0px" }}
+      transition={{
+        duration: prefersReduced ? 0.35 : duration,
+        ease: EASE_EDITORIAL,
+        delay: computedDelay,
+      }}
       className={cn("h-full will-change-transform", className)}
     >
       {children}
@@ -321,13 +376,17 @@ export function ParallaxImageFrame({
       ref={ref}
       initial={
         prefersReduced
-          ? false
+          ? { opacity: 0 }
           : { opacity: 0.35, clipPath: "inset(14% 0% 0% 0% round 8px)" }
       }
-      whileInView={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 8px)" }}
+      whileInView={
+        prefersReduced
+          ? { opacity: 1 }
+          : { opacity: 1, clipPath: "inset(0% 0% 0% 0% round 8px)" }
+      }
       viewport={VIEWPORT_REVEAL}
       transition={{
-        duration: prefersReduced ? 0 : 0.85,
+        duration: prefersReduced ? 0.35 : 0.85,
         ease: EASE_EDITORIAL,
       }}
       className={cn("relative overflow-hidden", className)}

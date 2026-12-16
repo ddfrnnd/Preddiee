@@ -28,6 +28,7 @@ export function TestimonialsMarquee() {
         <StaggerGroup
           stagger={0.1}
           delayChildren={0.06}
+          columns={3}
           className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3"
         >
           {ROLE_PERSPECTIVES.map((item) => (

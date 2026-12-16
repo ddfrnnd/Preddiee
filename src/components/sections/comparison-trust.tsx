@@ -44,11 +44,7 @@ export function ComparisonTrust() {
         </div>
 
         {/* Crisp Architectural Comparison Matrix */}
-        <ScrollReveal
-          variant="scale"
-          delay={0.06}
-          className="mt-12 overflow-hidden rounded-[8px] border border-brand/[0.12] bg-white"
-        >
+        <div className="mt-12 overflow-hidden rounded-[8px] border border-brand/[0.12] bg-white">
           {/* Desktop Table Header */}
           <div className="hidden grid-cols-[0.9fr_1fr_1.15fr] border-b border-brand/[0.12] md:grid">
             <div className="px-6 py-4 text-[12.5px] font-medium tracking-[0.04em] text-ink-muted uppercase">
@@ -69,10 +65,11 @@ export function ComparisonTrust() {
           <StaggerGroup
             stagger={0.075}
             delayChildren={0.06}
+            columns={1}
             className="divide-y divide-brand/[0.11]"
           >
             {HRIS_COMPARISON_ROWS.map((row) => (
-              <StaggerItem key={row.aspect} y={22} scale={1} className="h-auto">
+              <StaggerItem key={row.aspect} y={26} scale={1} className="h-auto">
                 {/* Desktop Row */}
                 <div className="hidden grid-cols-[0.9fr_1fr_1.15fr] md:grid">
                   <div className="flex items-center px-6 py-5 text-[14.5px] font-medium text-foreground">
@@ -137,12 +134,13 @@ export function ComparisonTrust() {
               </StaggerItem>
             ))}
           </StaggerGroup>
-        </ScrollReveal>
+        </div>
 
         {/* Security, Deployment Flexibility & Migration Trust Strip */}
         <StaggerGroup
           stagger={0.095}
           delayChildren={0.06}
+          columns={3}
           className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3"
         >
           {SECURITY_TRUST_PILLARS.map((item) => {

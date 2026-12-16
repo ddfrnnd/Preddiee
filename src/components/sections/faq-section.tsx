@@ -34,6 +34,7 @@ export function FaqSection() {
           <StaggerGroup
             stagger={0.075}
             delayChildren={0.06}
+            columns={1}
             className="divide-y divide-brand/[0.11] border-y border-brand/[0.11]"
           >
             {FAQ_ITEMS.map((item, idx) => {

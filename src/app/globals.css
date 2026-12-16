@@ -59,7 +59,6 @@
 html {
   scroll-behavior: smooth;
   color-scheme: light;
-  overflow-x: clip;
 }
 
 body {

@@ -62,6 +62,7 @@ export function ImpactMetrics() {
           <StaggerGroup
             stagger={0.09}
             delayChildren={0.05}
+            columns={3}
             className="grid grid-cols-1 md:grid-cols-3"
           >
             {AI_HIGHLIGHT_METRICS.map((metric, idx) => (

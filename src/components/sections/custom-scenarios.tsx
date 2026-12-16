@@ -58,6 +58,7 @@ export function CustomScenarios() {
           <StaggerGroup
             stagger={0.08}
             delayChildren={0.05}
+            columns={2}
             className="grid grid-cols-1 md:grid-cols-2"
           >
             {CUSTOM_SCENARIOS.map((item, idx) => {

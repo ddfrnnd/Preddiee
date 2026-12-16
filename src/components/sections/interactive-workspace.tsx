@@ -63,6 +63,7 @@ export function InteractiveWorkspace() {
             <StaggerGroup
               stagger={0.075}
               delayChildren={0.08}
+              columns={1}
               className="mt-9 divide-y divide-brand/[0.11] border-y border-brand/[0.11]"
             >
               {WORKSPACE_MODULES.map((mod, idx) => {

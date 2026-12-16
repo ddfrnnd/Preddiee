@@ -89,13 +89,13 @@ export function TimeSavingsCalculator() {
         </div>
 
         {/* Unified Architectural Split Sheet (Matches ComparisonTrust & PricingPlans) */}
-        <ScrollReveal
-          variant="scale"
-          delay={0.06}
-          className="mt-12 grid grid-cols-1 overflow-hidden rounded-[8px] border border-brand/[0.12] bg-white lg:grid-cols-[1.02fr_0.98fr]"
-        >
+        <div className="mt-12 grid grid-cols-1 overflow-hidden rounded-[8px] border border-brand/[0.12] bg-white lg:grid-cols-[1.02fr_0.98fr]">
           {/* Left Half: Clean Architectural Controls */}
-          <div className="flex flex-col justify-between p-6 sm:p-9">
+          <ScrollReveal
+            variant="rise"
+            delay={0.04}
+            className="flex flex-col justify-between p-6 sm:p-9"
+          >
             <div>
               {/* Employee Count */}
               <div>
@@ -203,10 +203,14 @@ export function TimeSavingsCalculator() {
               jam kerja per hari). Hasil aktual bergantung pada aturan tiap
               perusahaan.
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* Right Half: Institutional Dark Navy Output Ledger */}
-          <div className="flex flex-col justify-between border-t border-[#1E335A] bg-[#0B162C] p-6 text-white sm:p-9 lg:border-t-0 lg:border-l">
+          <ScrollReveal
+            variant="rise"
+            delay={0.12}
+            className="flex flex-col justify-between border-t border-[#1E335A] bg-[#0B162C] p-6 text-white sm:p-9 lg:border-t-0 lg:border-l"
+          >
             <div>
               <p className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#8DA2C6] uppercase">
                 Estimasi penghematan bulanan
@@ -256,8 +260,8 @@ export function TimeSavingsCalculator() {
                 {`Jadwalkan demo untuk ${employeeCount.toLocaleString("id-ID")} karyawan`}
               </ActionButton>
             </div>
-          </div>
-        </ScrollReveal>
+          </ScrollReveal>
+        </div>
       </div>
     </section>
   );

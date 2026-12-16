@@ -47,8 +47,9 @@ export function PricingPlans() {
         </div>
 
         <StaggerGroup
-          stagger={0.14}
-          delayChildren={0.08}
+          stagger={0.12}
+          delayChildren={0.06}
+          columns={2}
           className="mx-auto mt-12 grid max-w-[920px] grid-cols-1 gap-6 md:grid-cols-2"
         >
           {DEPLOYMENT_PLANS.map((plan) => (

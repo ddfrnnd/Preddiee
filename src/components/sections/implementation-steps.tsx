@@ -64,6 +64,7 @@ export function ImplementationSteps() {
               <StaggerGroup
                 stagger={0.11}
                 delayChildren={0.06}
+                columns={1}
                 className="divide-y divide-brand/[0.11] border-y border-brand/[0.11]"
               >
                 {WORKFLOW_STEPS.map((step) => (

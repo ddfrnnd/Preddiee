@@ -98,26 +98,33 @@ export function Hero() {
           <motion.h1
             initial={
               prefersReduced
-                ? false
-                : { opacity: 0, y: 28, clipPath: "inset(-10% -4% 100% -4%)" }
+                ? { opacity: 0 }
+                : { opacity: 0, y: 28, clipPath: "inset(0% 0% 100% 0%)" }
             }
-            animate={{
-              opacity: 1,
-              y: 0,
-              clipPath: "inset(-10% -4% -18% -4%)",
+            animate={
+              prefersReduced
+                ? { opacity: 1 }
+                : {
+                    opacity: 1,
+                    y: 0,
+                    clipPath: "inset(0% 0% 0% 0%)",
+                  }
+            }
+            transition={{
+              duration: prefersReduced ? 0.35 : 0.68,
+              ease: EASE_EDITORIAL,
             }}
-            transition={{ duration: 0.68, ease: EASE_EDITORIAL }}
-            className="text-balance text-[2.4rem] leading-[1.05] font-normal tracking-[-0.035em] text-white sm:text-[3.4rem] lg:text-[4.25rem]"
+            className="pb-[0.12em] -mb-[0.12em] text-balance text-[2.4rem] leading-[1.05] font-normal tracking-[-0.035em] text-white sm:text-[3.4rem] lg:text-[4.25rem]"
           >
             HRIS lengkap dengan prediksi AI, bisa custom.
           </motion.h1>
 
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
+            animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
             transition={{
-              duration: 0.64,
-              delay: 0.12,
+              duration: prefersReduced ? 0.35 : 0.64,
+              delay: prefersReduced ? 0 : 0.12,
               ease: EASE_EDITORIAL,
             }}
             className="flex flex-col items-start lg:pb-1.5"
@@ -150,18 +157,20 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Hero Product Stage: Non-overlapping Side-by-Side Web Dashboard + Mobile Portal with Desktop Differential Depth */}
-        <motion.div
-          initial={prefersReduced ? false : { opacity: 0, y: 38, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{
-            duration: 0.78,
-            delay: 0.2,
-            ease: EASE_EDITORIAL,
-          }}
-          className="mt-10 grid grid-cols-1 items-end gap-6 sm:mt-14 sm:gap-8 lg:grid-cols-[1fr_244px] lg:gap-6"
-        >
+        {/* Hero Product Stage: Dashboard enters on load, Mobile Portal enters on scroll when below the fold on mobile */}
+        <div className="mt-10 grid grid-cols-1 items-end gap-6 sm:mt-14 sm:gap-8 lg:grid-cols-[1fr_244px] lg:gap-6">
           <motion.div
+            initial={
+              prefersReduced ? { opacity: 0 } : { opacity: 0, y: 36, scale: 0.97 }
+            }
+            animate={
+              prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }
+            }
+            transition={{
+              duration: prefersReduced ? 0.35 : 0.76,
+              delay: prefersReduced ? 0 : 0.2,
+              ease: EASE_EDITORIAL,
+            }}
             style={isDesktop && !prefersReduced ? { y: dashboardY } : undefined}
             className="will-change-transform"
           >
@@ -169,12 +178,24 @@ export function Hero() {
           </motion.div>
 
           <motion.div
+            initial={
+              prefersReduced ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.96 }
+            }
+            whileInView={
+              prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }
+            }
+            viewport={{ once: true, amount: "some", margin: "0px 0px -48px 0px" }}
+            transition={{
+              duration: prefersReduced ? 0.35 : 0.72,
+              delay: !prefersReduced && isDesktop ? 0.28 : 0,
+              ease: EASE_EDITORIAL,
+            }}
             style={isDesktop && !prefersReduced ? { y: mobileY } : undefined}
             className="flex justify-center will-change-transform lg:justify-end"
           >
             <HrisMobileMockup activeModule="ess-home" priority />
           </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
