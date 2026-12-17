@@ -1,7 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import type { WorkspaceModuleId } from "@/data/preddie";
 import { cn } from "@/lib/utils";
 
@@ -66,8 +65,8 @@ export function HrisMobileMockup({
         </div>
 
         <div className="relative aspect-[390/844] w-full overflow-hidden bg-[#F8FAFC]">
-          <AnimatePresence mode="wait">
-            <motion.div
+          <AnimatePresence mode="wait" initial={false}>
+            <m.div
               key={screen.src}
               initial={{ opacity: 0, scale: 0.99 }}
               animate={{
@@ -82,16 +81,17 @@ export function HrisMobileMockup({
               }}
               className="relative h-full w-full"
             >
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element -- Serves lossless 2x WebP mobile screenshot without lossy recompression */}
+              <img
                 src={screen.src}
                 alt={screen.alt}
-                fill
-                unoptimized
-                priority={priority}
-                sizes="260px"
-                className="object-cover object-top"
+                width={488}
+                height={1055}
+                loading={priority ? "eager" : "lazy"}
+                decoding="async"
+                className="h-full w-full object-cover object-top"
               />
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
       </div>

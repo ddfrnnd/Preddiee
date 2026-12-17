@@ -155,8 +155,74 @@ a {
   box-shadow: 0 1px 4px rgba(11, 22, 44, 0.35);
 }
 
+@keyframes preddie-hero-rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: preddie-hero-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-enter-delay-1 {
+  animation-delay: 70ms;
+}
+
+.hero-enter-delay-2 {
+  animation-delay: 130ms;
+}
+
+@keyframes preddie-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.preddie-marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 48px,
+    black calc(100% - 48px),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 48px,
+    black calc(100% - 48px),
+    transparent
+  );
+}
+
+.preddie-marquee-track {
+  animation: preddie-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.preddie-marquee-mask:hover .preddie-marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-enter,
+  .hero-enter-delay-1,
+  .hero-enter-delay-2 {
+    animation: none;
+  }
+
+  .preddie-marquee-track {
+    animation: none;
   }
 }

@@ -1,7 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import type { WorkspaceModuleId } from "@/data/preddie";
 import { cn } from "@/lib/utils";
 
@@ -17,11 +16,13 @@ const SCREEN_BY_MODULE: Record<
   WorkspaceModuleId | "overview",
   {
     src: string;
+    mobileSrc?: string;
     alt: string;
   }
 > = {
   overview: {
     src: "/mockups/web-dashboard.webp",
+    mobileSrc: "/mockups/web-dashboard-sm.webp",
     alt: "Tampilan asli Dashboard Portal Admin HR Preddiee dengan 534 karyawan aktif, ringkasan penggajian, tren kehadiran 30 hari, dan komposisi kehadiran hari ini",
   },
   absensi: {
@@ -30,6 +31,7 @@ const SCREEN_BY_MODULE: Record<
   },
   prediksi: {
     src: "/mockups/web-predictions.webp",
+    mobileSrc: "/mockups/web-predictions-sm.webp",
     alt: "Tampilan asli halaman Prediksi Ketidakhadiran Portal Admin HR Preddiee dengan peta risiko departemen dan daftar karyawan",
   },
   payroll: {
@@ -62,10 +64,10 @@ export function HrisDashboardMockup({
         className
       )}
     >
-      {/* Real High-DPI Product Screenshot Stage */}
+      {/* Real High-DPI Product Screenshot Stage (lossless WebP desktop, crisp 2x mobile variant) */}
       <div className="relative aspect-[1561/999] w-full overflow-hidden bg-[#F8FAFC]">
-        <AnimatePresence mode="wait">
-          <motion.div
+        <AnimatePresence mode="wait" initial={false}>
+          <m.div
             key={screen.src}
             initial={{ opacity: 0, scale: 0.99 }}
             animate={{
@@ -80,20 +82,26 @@ export function HrisDashboardMockup({
             }}
             className="relative h-full w-full"
           >
-            <Image
-              src={screen.src}
-              alt={screen.alt}
-              fill
-              unoptimized
-              priority={priority}
-              sizes={
-                compact
-                  ? "(max-width: 1024px) 100vw, 580px"
-                  : "(max-width: 1024px) 100vw, 760px"
-              }
-              className="object-cover object-top"
-            />
-          </motion.div>
+            <picture className="block h-full w-full">
+              {screen.mobileSrc && (
+                <source
+                  media="(max-width: 640px)"
+                  srcSet={screen.mobileSrc}
+                  type="image/webp"
+                />
+              )}
+              <img
+                src={screen.src}
+                alt={screen.alt}
+                width={1561}
+                height={999}
+                loading={priority ? "eager" : "lazy"}
+                decoding={priority ? "sync" : "async"}
+                fetchPriority={priority ? "high" : "auto"}
+                className="h-full w-full object-cover object-top"
+              />
+            </picture>
+          </m.div>
         </AnimatePresence>
       </div>
     </div>

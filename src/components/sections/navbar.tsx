@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { PreddieLogo } from "@/components/brand/preddie-logo";
 import { ActionButton } from "@/components/ui/action-button";
@@ -158,7 +158,7 @@ export function Navbar() {
       {/* Mobile Dropdown Panel */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -6 }}
             animate={{
               opacity: 1,
@@ -204,7 +204,7 @@ export function Navbar() {
                 </ActionButton>
               </div>
             </nav>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

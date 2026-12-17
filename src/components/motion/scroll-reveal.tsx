@@ -12,7 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import {
-  motion,
+  m,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -120,7 +120,7 @@ export function ScrollReveal({
   const isMask = variant === "mask-rise";
 
   return (
-    <motion.div
+    <m.div
       initial={prefersReduced ? { opacity: 0 } : INITIAL_MAP[variant]}
       whileInView={prefersReduced ? { opacity: 1 } : VISIBLE_MAP[variant]}
       viewport={{ once, amount: "some", margin: "0px 0px -56px 0px" }}
@@ -136,7 +136,7 @@ export function ScrollReveal({
       )}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -150,7 +150,7 @@ export function ScrollLine({ className, delay = 0 }: ScrollLineProps) {
   const prefersReduced = useReducedMotion();
 
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       initial={prefersReduced ? { opacity: 0 } : { scaleX: 0, opacity: 0.4 }}
       whileInView={prefersReduced ? { opacity: 1 } : { scaleX: 1, opacity: 1 }}
@@ -255,7 +255,7 @@ export function StaggerItem({
       : 0;
 
   return (
-    <motion.div
+    <m.div
       initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y, x, scale }}
       whileInView={
         prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0, x: 0, scale: 1 }
@@ -269,7 +269,7 @@ export function StaggerItem({
       className={cn("h-full will-change-transform", className)}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -322,12 +322,12 @@ export function ScrollParallax({
 
   return (
     <div ref={ref} className={className}>
-      <motion.div
+      <m.div
         style={{ y, scale, rotate }}
         className="h-full w-full will-change-transform"
       >
         {children}
-      </motion.div>
+      </m.div>
     </div>
   );
 }
@@ -372,7 +372,7 @@ export function ParallaxImageFrame({
   );
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       initial={
         prefersReduced
@@ -391,13 +391,13 @@ export function ParallaxImageFrame({
       }}
       className={cn("relative overflow-hidden", className)}
     >
-      <motion.div
+      <m.div
         style={{ y, scale }}
         className="relative h-full w-full will-change-transform"
       >
         {children}
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }
 
@@ -413,7 +413,7 @@ export function ScrollProgressBar() {
   if (prefersReduced) return null;
 
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       style={{ scaleX }}
       className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2.5px] origin-left bg-gradient-to-r from-[#3B66B0] via-[#7EA2E0] to-[#C2D8FA] shadow-[0_0_10px_rgba(126,162,224,0.45)]"

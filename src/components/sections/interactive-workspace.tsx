@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { Monitor, Smartphone } from "lucide-react";
 import { HrisDashboardMockup } from "@/components/mockups/hris-dashboard-mockup";
 import { HrisMobileMockup } from "@/components/mockups/hris-mobile-mockup";
@@ -108,7 +108,7 @@ export function InteractiveWorkspace() {
 
                       <AnimatePresence initial={false}>
                         {isOpen && (
-                          <motion.div
+                          <m.div
                             initial={{ height: 0, opacity: 0 }}
                             animate={{
                               height: "auto",
@@ -131,7 +131,7 @@ export function InteractiveWorkspace() {
                             <p className="pb-5 pl-7 pr-4 text-[14.5px] leading-[1.6] text-ink-secondary">
                               {mod.description}
                             </p>
-                          </motion.div>
+                          </m.div>
                         )}
                       </AnimatePresence>
                     </div>
@@ -194,7 +194,7 @@ export function InteractiveWorkspace() {
               <div className="flex min-h-0 items-center justify-center py-1 sm:min-h-[430px] sm:py-0">
                 <AnimatePresence mode="wait">
                   {deviceView === "dashboard" ? (
-                    <motion.div
+                    <m.div
                       key="dashboard-view"
                       initial={{ opacity: 0, scale: 0.99 }}
                       animate={{
@@ -220,9 +220,9 @@ export function InteractiveWorkspace() {
                         compact
                         tone="dark"
                       />
-                    </motion.div>
+                    </m.div>
                   ) : (
-                    <motion.div
+                    <m.div
                       key="mobile-view"
                       initial={{ opacity: 0, scale: 0.99 }}
                       animate={{
@@ -244,7 +244,7 @@ export function InteractiveWorkspace() {
                       className="w-full py-2"
                     >
                       <HrisMobileMockup activeModule={activeId} />
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>

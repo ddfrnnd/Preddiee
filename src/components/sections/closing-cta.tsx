@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import {
   AnimatePresence,
-  motion,
+  m,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -194,7 +194,7 @@ export function ClosingCta() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
-        <motion.div
+        <m.div
           style={{ y: backdropY, scale: backdropScale }}
           className="relative h-full w-full will-change-transform"
         >
@@ -206,7 +206,7 @@ export function ClosingCta() {
             sizes="100vw"
             className="object-cover object-center opacity-45 select-none"
           />
-        </motion.div>
+        </m.div>
         <div
           className="absolute inset-0"
           style={{
@@ -239,7 +239,7 @@ export function ClosingCta() {
         >
           <AnimatePresence mode="wait" initial={false}>
             {submitted ? (
-              <motion.div
+              <m.div
                 key="submitted"
                 initial={{ opacity: 0, y: 6 }}
                 animate={{
@@ -331,9 +331,9 @@ export function ClosingCta() {
                     />
                   </div>
                 )}
-              </motion.div>
+              </m.div>
             ) : (
-              <motion.form
+              <m.form
                 key="form"
                 initial={{ opacity: 0, y: 6 }}
                 animate={{
@@ -518,7 +518,7 @@ export function ClosingCta() {
                     Lanjutkan ke WhatsApp
                   </ActionButton>
                 </div>
-              </motion.form>
+              </m.form>
             )}
           </AnimatePresence>
         </ScrollReveal>

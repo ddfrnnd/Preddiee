@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
-  motion,
+  m,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -69,20 +69,24 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[78%] min-h-[620px] overflow-hidden bg-[#0B162C] sm:h-[80%] lg:h-[78%]"
       >
-        <motion.div
-          style={{ y: backdropY, scale: backdropScale }}
+        <m.div
+          style={
+            isDesktop && !prefersReduced
+              ? { y: backdropY, scale: backdropScale }
+              : undefined
+          }
           className="relative h-full w-full will-change-transform"
         >
           <Image
             src="/images/hero-architecture.jpg"
             alt=""
             fill
-            priority
-            quality={80}
-            sizes="100vw"
+            quality={75}
+            fetchPriority="low"
+            sizes="(max-width: 768px) 100vw, 1440px"
             className="object-cover object-center opacity-55 select-none"
           />
-        </motion.div>
+        </m.div>
         <div
           className="absolute inset-0"
           style={{
@@ -93,42 +97,13 @@ export function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-4 pt-28 pb-16 sm:px-6 sm:pt-36 sm:pb-20">
-        {/* Monetrax Asymmetric Split Header: Left Large Regular-Weight Display H1, Right Subcopy + Dual Architectural CTAs */}
+        {/* Monetrax Asymmetric Split Header: Immediate SSR paint (no opacity:0 LCP delay) */}
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.35fr_0.9fr] lg:gap-12">
-          <motion.h1
-            initial={
-              prefersReduced
-                ? { opacity: 0 }
-                : { opacity: 0, y: 28, clipPath: "inset(0% 0% 100% 0%)" }
-            }
-            animate={
-              prefersReduced
-                ? { opacity: 1 }
-                : {
-                    opacity: 1,
-                    y: 0,
-                    clipPath: "inset(0% 0% 0% 0%)",
-                  }
-            }
-            transition={{
-              duration: prefersReduced ? 0.35 : 0.68,
-              ease: EASE_EDITORIAL,
-            }}
-            className="pb-[0.12em] -mb-[0.12em] text-balance text-[2.4rem] leading-[1.05] font-normal tracking-[-0.035em] text-white sm:text-[3.4rem] lg:text-[4.25rem]"
-          >
+          <h1 className="hero-enter text-balance text-[2.4rem] leading-[1.05] font-normal tracking-[-0.035em] text-white sm:text-[3.4rem] lg:text-[4.25rem]">
             HRIS lengkap dengan prediksi AI, bisa custom.
-          </motion.h1>
+          </h1>
 
-          <motion.div
-            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
-            animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            transition={{
-              duration: prefersReduced ? 0.35 : 0.64,
-              delay: prefersReduced ? 0 : 0.12,
-              ease: EASE_EDITORIAL,
-            }}
-            className="flex flex-col items-start lg:pb-1.5"
-          >
+          <div className="hero-enter hero-enter-delay-1 flex flex-col items-start lg:pb-1.5">
             <p className="max-w-[440px] text-pretty text-[15.5px] leading-[1.6] text-[#C8D4E8] sm:text-[16px]">
               Kelola absensi, jadwal shift, cuti, lembur, dan payroll PPh 21
               TER serta BPJS dalam satu sistem. Dilengkapi prediksi
@@ -154,47 +129,36 @@ export function Hero() {
                 Lihat tampilan aplikasi
               </ActionButton>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Hero Product Stage: Dashboard enters on load, Mobile Portal enters on scroll when below the fold on mobile */}
+        {/* Hero Product Stage: Dashboard paints immediately as LCP; Mobile Portal reveals on scroll when below the fold */}
         <div className="mt-10 grid grid-cols-1 items-end gap-6 sm:mt-14 sm:gap-8 lg:grid-cols-[1fr_244px] lg:gap-6">
-          <motion.div
-            initial={
-              prefersReduced ? { opacity: 0 } : { opacity: 0, y: 36, scale: 0.97 }
-            }
-            animate={
-              prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }
-            }
-            transition={{
-              duration: prefersReduced ? 0.35 : 0.76,
-              delay: prefersReduced ? 0 : 0.2,
-              ease: EASE_EDITORIAL,
-            }}
+          <m.div
             style={isDesktop && !prefersReduced ? { y: dashboardY } : undefined}
-            className="will-change-transform"
+            className="hero-enter hero-enter-delay-2 will-change-transform"
           >
             <HrisDashboardMockup activeModule="overview" priority tone="dark" />
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={
-              prefersReduced ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.96 }
+              prefersReduced ? { opacity: 0 } : { opacity: 0, y: 36, scale: 0.96 }
             }
             whileInView={
               prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }
             }
             viewport={{ once: true, amount: "some", margin: "0px 0px -48px 0px" }}
             transition={{
-              duration: prefersReduced ? 0.35 : 0.72,
-              delay: !prefersReduced && isDesktop ? 0.28 : 0,
+              duration: prefersReduced ? 0.35 : 0.7,
+              delay: !prefersReduced && isDesktop ? 0.2 : 0,
               ease: EASE_EDITORIAL,
             }}
             style={isDesktop && !prefersReduced ? { y: mobileY } : undefined}
             className="flex justify-center will-change-transform lg:justify-end"
           >
-            <HrisMobileMockup activeModule="ess-home" priority />
-          </motion.div>
+            <HrisMobileMockup activeModule="ess-home" />
+          </m.div>
         </div>
       </div>
     </section>

@@ -51,6 +51,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    inlineCss: true,
+    optimizePackageImports: ["lucide-react", "motion"],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 80, 90],

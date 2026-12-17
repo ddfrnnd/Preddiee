@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { Minus, Plus } from "lucide-react";
 import {
   ScrollReveal,
@@ -71,7 +71,7 @@ export function FaqSection() {
 
                   <AnimatePresence initial={false}>
                     {isOpen && (
-                      <motion.div
+                      <m.div
                         id={panelId}
                         initial={{ height: 0, opacity: 0 }}
                         animate={{
@@ -95,7 +95,7 @@ export function FaqSection() {
                         <p className="mt-3.5 max-w-[660px] pr-12 text-[14.5px] leading-[1.65] text-ink-secondary">
                           {item.answer}
                         </p>
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
                 </StaggerItem>

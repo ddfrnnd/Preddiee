@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { m, useReducedMotion, useScroll, useSpring } from "motion/react";
 import {
   ParallaxImageFrame,
   ScrollReveal,
@@ -55,7 +55,7 @@ export function ImplementationSteps() {
                 aria-hidden="true"
                 className="pointer-events-none absolute top-0 bottom-0 left-0 w-[2px] bg-brand/[0.11]"
               >
-                <motion.div
+                <m.div
                   style={{ scaleY: prefersReduced ? 1 : railScaleY }}
                   className="h-full w-full origin-top bg-brand will-change-transform"
                 />

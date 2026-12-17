@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import CountUp from "@/components/CountUp";
 import {
   EASE_EDITORIAL,
@@ -139,7 +139,7 @@ export function ImpactMetrics() {
                     </span>
                   </div>
                   <div className="mt-2.5 ml-7 h-[2px] w-[calc(100%-1.75rem)] overflow-hidden bg-white/[0.08]">
-                    <motion.div
+                    <m.div
                       className="h-full origin-left bg-[#8DA2C6] will-change-transform"
                       style={{ width: `${item.pct}%` }}
                       initial={prefersReduced ? false : { scaleX: 0 }}
