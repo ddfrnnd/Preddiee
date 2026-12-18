@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import {
-  AnimatePresence,
   m,
   useReducedMotion,
   useScroll,
@@ -13,13 +12,19 @@ import {
 import { Check, CheckCircle2, Copy, MessageCircle } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { ActionButton } from "@/components/ui/action-button";
+import {
+  ALLOWED_DEMO_SCOPES,
+  sanitizeText,
+  validateCompany,
+  validateDemoForm,
+  validateEmail,
+  validateName,
+  type DemoFormErrors,
+} from "@/lib/demo-form-validation";
 import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/lib/site";
 
-interface FormErrors {
-  name?: string;
-  email?: string;
-  company?: string;
-}
+const MIN_FILL_MS = 800;
+const SUBMIT_COOLDOWN_MS = 5000;
 
 interface PlanSelectPayload {
   scope?: string;
@@ -29,18 +34,23 @@ interface PlanSelectPayload {
 
 export function ClosingCta() {
   const sectionRef = useRef<HTMLElement>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
+  const companyInputRef = useRef<HTMLInputElement>(null);
+  const formLoadedAtRef = useRef<number>(0);
   const prefersReduced = useReducedMotion();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
-  const [scope, setScope] = useState(
-    "HRIS + Prediksi AI (Paket lengkap & custom)"
-  );
+  const [website, setWebsite] = useState("");
+  const [scope, setScope] = useState<string>(ALLOWED_DEMO_SCOPES[0]);
   const [teamNote, setTeamNote] = useState<string>("");
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
-  const [errors, setErrors] = useState<FormErrors>({});
+  const [errors, setErrors] = useState<DemoFormErrors>({});
+  const [cooldownUntil, setCooldownUntil] = useState<number>(0);
+  const [cooldownSeconds, setCooldownSeconds] = useState<number>(0);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -63,14 +73,47 @@ export function ClosingCta() {
   );
 
   useEffect(() => {
+    formLoadedAtRef.current = Date.now();
+  }, []);
+
+  useEffect(() => {
+    if (cooldownUntil <= 0) return;
+
+    const updateRemaining = () => {
+      const remainingMs = cooldownUntil - Date.now();
+      if (remainingMs <= 0) {
+        setCooldownUntil(0);
+        setCooldownSeconds(0);
+        setErrors((prev) => {
+          if (!prev.form) return prev;
+          const next = { ...prev };
+          delete next.form;
+          return next;
+        });
+      } else {
+        setCooldownSeconds(Math.ceil(remainingMs / 1000));
+      }
+    };
+
+    updateRemaining();
+    const timer = window.setInterval(updateRemaining, 500);
+    return () => window.clearInterval(timer);
+  }, [cooldownUntil]);
+
+  useEffect(() => {
+    const isValidScope = (value: string) =>
+      (ALLOWED_DEMO_SCOPES as readonly string[]).includes(value);
+
     const onSelectPlan = (event: Event) => {
       const detail = (event as CustomEvent<string | PlanSelectPayload>).detail;
-      if (typeof detail === "string" && detail) {
+      if (typeof detail === "string" && isValidScope(detail)) {
         setScope(detail);
         setSubmitted(false);
         setCopyError(false);
       } else if (detail && typeof detail === "object") {
-        if (detail.scope) setScope(detail.scope);
+        if (detail.scope && isValidScope(detail.scope)) {
+          setScope(detail.scope);
+        }
         if (detail.employeeCount) {
           const patternText = detail.workPattern
             ? ` (${detail.workPattern})`
@@ -88,30 +131,55 @@ export function ClosingCta() {
       window.removeEventListener("preddiee:select-plan", onSelectPlan);
   }, []);
 
-  const clearFieldError = (field: keyof FormErrors) => {
+  const clearFieldError = (field: keyof DemoFormErrors) => {
     setErrors((prev) => {
-      if (!prev[field]) return prev;
+      if (!prev[field] && !prev.form) return prev;
       const next = { ...prev };
       delete next[field];
+      delete next.form;
+      return next;
+    });
+  };
+
+  const validateFieldOnBlur = (field: "name" | "email" | "company") => {
+    const rawValue =
+      field === "name" ? name : field === "email" ? email : company;
+    if (!rawValue.trim()) return;
+
+    const fieldError =
+      field === "name"
+        ? validateName(rawValue)
+        : field === "email"
+          ? validateEmail(rawValue)
+          : validateCompany(rawValue);
+
+    setErrors((prev) => {
+      if (!fieldError && !prev[field]) return prev;
+      const next = { ...prev };
+      if (fieldError) {
+        next[field] = fieldError;
+      } else {
+        delete next[field];
+      }
       return next;
     });
   };
 
   const buildSummaryText = (
     nama: string,
-    emailKerja: string,
+    emailAktif: string,
     perusahaan: string,
     paket: string,
     estimasiTim: string
   ) =>
-    `Halo tim Preddiee,\n\nSaya ingin menjadwalkan sesi demo HRIS dengan rincian berikut:\n- Nama: ${nama}\n- Email kerja: ${emailKerja}\n- Perusahaan/Instansi: ${perusahaan}\n- Paket diminati: ${paket}${
+    `Halo tim Preddiee,\n\nSaya ingin menjadwalkan sesi demo HRIS dengan rincian berikut:\n- Nama: ${nama}\n- Email: ${emailAktif}\n- Perusahaan/Instansi: ${perusahaan}\n- Paket diminati: ${paket}${
       estimasiTim ? `\n- Perkiraan tim: ${estimasiTim}` : ""
     }\n\nTerima kasih.`;
 
   const summaryText = buildSummaryText(
-    name.trim(),
-    email.trim(),
-    company.trim(),
+    sanitizeText(name),
+    sanitizeText(email).toLowerCase(),
+    sanitizeText(company),
     scope,
     teamNote
   );
@@ -122,40 +190,63 @@ export function ClosingCta() {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const nextErrors: FormErrors = {};
 
-    if (!name.trim()) {
-      nextErrors.name = "Isi nama lengkap Anda.";
-    }
-
-    const trimmedEmail = email.trim();
-    if (!trimmedEmail) {
-      nextErrors.email =
-        "Isi email kerja Anda, misalnya nama@perusahaan.co.id.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      nextErrors.email =
-        "Gunakan format email yang benar, misalnya nama@perusahaan.co.id.";
-    }
-
-    if (!company.trim()) {
-      nextErrors.company = "Isi nama perusahaan atau instansi Anda.";
-    }
-
-    if (Object.keys(nextErrors).length > 0) {
-      setErrors(nextErrors);
+    // Silent drop if hidden honeypot field is filled by automated bots
+    if (website.trim().length > 0) {
       return;
     }
 
+    const now = Date.now();
+    if (formLoadedAtRef.current > 0 && now - formLoadedAtRef.current < MIN_FILL_MS) {
+      setErrors({
+        form: "Tunggu sebentar, periksa kembali data Anda lalu coba kirim lagi.",
+      });
+      return;
+    }
+
+    if (cooldownUntil > now) {
+      const remaining = Math.ceil((cooldownUntil - now) / 1000);
+      setErrors({
+        form: `Tunggu ${remaining} detik lagi sebelum mengirim ulang.`,
+      });
+      return;
+    }
+
+    const { errors: nextErrors, sanitized } = validateDemoForm({
+      name,
+      email,
+      company,
+      scope,
+    });
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      if (nextErrors.name) {
+        nameInputRef.current?.focus();
+      } else if (nextErrors.email) {
+        emailInputRef.current?.focus();
+      } else if (nextErrors.company) {
+        companyInputRef.current?.focus();
+      }
+      return;
+    }
+
+    setName(sanitized.name);
+    setEmail(sanitized.email);
+    setCompany(sanitized.company);
+    setScope(sanitized.scope);
     setErrors({});
     setCopied(false);
     setCopyError(false);
+    setCooldownUntil(now + SUBMIT_COOLDOWN_MS);
+    setCooldownSeconds(Math.ceil(SUBMIT_COOLDOWN_MS / 1000));
     setSubmitted(true);
 
     const nextText = buildSummaryText(
-      name.trim(),
-      trimmedEmail,
-      company.trim(),
-      scope,
+      sanitized.name,
+      sanitized.email,
+      sanitized.company,
+      sanitized.scope,
       teamNote
     );
     window.open(
@@ -237,23 +328,17 @@ export function ClosingCta() {
           delay={0.12}
           className="mx-auto mt-10 max-w-[680px] rounded-[8px] border border-white/15 bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.22),0_28px_64px_-20px_rgba(0,0,0,0.45)] sm:p-8"
         >
-          <AnimatePresence mode="wait" initial={false}>
-            {submitted ? (
-              <m.div
-                key="submitted"
-                initial={{ opacity: 0, y: 6 }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  transition: { duration: 0.15, ease: [0.23, 1, 0.32, 1] },
-                }}
-                exit={{
-                  opacity: 0,
-                  y: -6,
-                  transition: { duration: 0.11, ease: [0.4, 0, 1, 1] },
-                }}
-                className="py-4 text-center"
-              >
+          {submitted ? (
+            <m.div
+              key="submitted"
+              initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.18, ease: [0.23, 1, 0.32, 1] },
+              }}
+              className="py-4 text-center"
+            >
                 <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-[6px] bg-[#E6F4EE] text-[#2F7D5B]">
                   <CheckCircle2 className="h-5 w-5" strokeWidth={2} />
                 </div>
@@ -331,25 +416,46 @@ export function ClosingCta() {
                     />
                   </div>
                 )}
-              </m.div>
-            ) : (
-              <m.form
-                key="form"
-                initial={{ opacity: 0, y: 6 }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  transition: { duration: 0.15, ease: [0.23, 1, 0.32, 1] },
-                }}
-                exit={{
-                  opacity: 0,
-                  y: -6,
-                  transition: { duration: 0.11, ease: [0.4, 0, 1, 1] },
-                }}
-                onSubmit={handleSubmit}
+            </m.div>
+          ) : (
+            <m.form
+              key="form"
+              initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.18, ease: [0.23, 1, 0.32, 1] },
+              }}
+              onSubmit={handleSubmit}
                 noValidate
-                className="space-y-4"
+                className="relative space-y-4"
               >
+                {/* Anti-bot honeypot field — hidden from humans & assistive tech */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+                >
+                  <label htmlFor="demo-website">Situs web</label>
+                  <input
+                    id="demo-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
+
+                {errors.form && (
+                  <div
+                    role="alert"
+                    className="rounded-[6px] border border-[#C63951]/25 bg-[#FDECEF]/70 px-3.5 py-2.5 text-[13px] font-medium text-[#8C1E32]"
+                  >
+                    {errors.form}
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label
@@ -359,6 +465,7 @@ export function ClosingCta() {
                       Nama lengkap
                     </label>
                     <input
+                      ref={nameInputRef}
                       id="demo-name"
                       type="text"
                       required
@@ -373,6 +480,7 @@ export function ClosingCta() {
                         setName(e.target.value);
                         clearFieldError("name");
                       }}
+                      onBlur={() => validateFieldOnBlur("name")}
                       placeholder="Nanda Pratama"
                       className={fieldBaseClass}
                     />
@@ -392,11 +500,15 @@ export function ClosingCta() {
                       htmlFor="demo-email"
                       className="mb-1.5 block text-[13px] font-medium text-foreground"
                     >
-                      Email kerja
+                      Email aktif (kantor / pribadi)
                     </label>
                     <input
+                      ref={emailInputRef}
                       id="demo-email"
                       type="email"
+                      inputMode="email"
+                      spellCheck={false}
+                      autoCapitalize="none"
                       required
                       maxLength={120}
                       autoComplete="email"
@@ -409,6 +521,7 @@ export function ClosingCta() {
                         setEmail(e.target.value);
                         clearFieldError("email");
                       }}
+                      onBlur={() => validateFieldOnBlur("email")}
                       placeholder="nama@perusahaan.co.id"
                       className={fieldBaseClass}
                     />
@@ -433,6 +546,7 @@ export function ClosingCta() {
                       Perusahaan atau instansi
                     </label>
                     <input
+                      ref={companyInputRef}
                       id="demo-company"
                       type="text"
                       required
@@ -447,6 +561,7 @@ export function ClosingCta() {
                         setCompany(e.target.value);
                         clearFieldError("company");
                       }}
+                      onBlur={() => validateFieldOnBlur("company")}
                       placeholder="PT Maju Bersama Nusantara"
                       className={fieldBaseClass}
                     />
@@ -474,15 +589,11 @@ export function ClosingCta() {
                       onChange={(e) => setScope(e.target.value)}
                       className={fieldBaseClass}
                     >
-                      <option value="HRIS + Prediksi AI (Paket lengkap & custom)">
-                        HRIS + Prediksi AI (Paket lengkap &amp; custom)
-                      </option>
-                      <option value="HRIS Standar (Bisa custom)">
-                        HRIS Standar (Bisa custom)
-                      </option>
-                      <option value="Konsultasi kebutuhan custom HRIS">
-                        Konsultasi kebutuhan custom HRIS
-                      </option>
+                      {ALLOWED_DEMO_SCOPES.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
@@ -507,7 +618,9 @@ export function ClosingCta() {
 
                 <div className="flex flex-col items-center justify-between gap-4 border-t border-brand/[0.11] pt-4 sm:flex-row">
                   <p className="text-[12.5px] text-ink-muted">
-                    Pesan demo disiapkan otomatis untuk dikirim ke WhatsApp.
+                    {cooldownSeconds > 0
+                      ? `Anda bisa mengirim ulang dalam ${cooldownSeconds} detik.`
+                      : "Pesan demo disiapkan otomatis untuk dikirim ke WhatsApp."}
                   </p>
                   <ActionButton
                     type="submit"
@@ -518,9 +631,8 @@ export function ClosingCta() {
                     Lanjutkan ke WhatsApp
                   </ActionButton>
                 </div>
-              </m.form>
-            )}
-          </AnimatePresence>
+            </m.form>
+          )}
         </ScrollReveal>
       </div>
     </section>
