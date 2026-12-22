@@ -1,0 +1,41 @@
+{
+  "terms": {
+    "ketidakhadiran": ["absen mendadak", "risiko absen", "kejadian absen"],
+    "HRIS pada umumnya": ["HRIS biasa"],
+    "tampilan sistem": ["tampilan aplikasi"],
+    "pilih": ["klik"],
+    "email": ["e-mail", "surel"],
+    "FAQ": ["Pertanyaan umum (FAQ)"]
+  },
+  "names": [
+    "Preddiee",
+    "HRIS",
+    "AI",
+    "Portal Admin HR",
+    "Portal Karyawan",
+    "HRIS Standar",
+    "HRIS + Prediksi AI",
+    "PPh 21",
+    "TER",
+    "PTKP",
+    "BPJS",
+    "PKWT",
+    "GPS",
+    "Excel",
+    "WhatsApp",
+    "FAQ",
+    "Play Store",
+    "App Store",
+    "SOP",
+    "Super Admin",
+    "Admin",
+    "HR",
+    "Karyawan",
+    "JHT",
+    "JP",
+    "JKK",
+    "JKM",
+    "F&B"
+  ],
+  "ignore": ["**/*.generated.*"]
+}

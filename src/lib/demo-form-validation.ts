@@ -1,7 +1,7 @@
 export const ALLOWED_DEMO_SCOPES = [
-  "HRIS + Prediksi AI (Paket lengkap & custom)",
-  "HRIS Standar (Bisa custom)",
-  "Konsultasi kebutuhan custom HRIS",
+  "HRIS + Prediksi AI",
+  "HRIS Standar",
+  "Konsultasi kustomisasi HRIS",
 ] as const;
 
 export type DemoScope = (typeof ALLOWED_DEMO_SCOPES)[number];
@@ -353,10 +353,10 @@ export function validateName(raw: string): string | undefined {
     return "Nama lengkap minimal terdiri dari 2 huruf.";
   }
   if (isGibberishOrPlaceholder(value)) {
-    return "Tulis nama asli Anda agar tim kami mudah menyapa saat menghubungi.";
+    return "Tulis nama asli Anda agar tim kami dapat menyapa saat menghubungi.";
   }
   if (containsInappropriateContent(value)) {
-    return "Mohon gunakan bahasa yang sopan pada kolom nama.";
+    return "Gunakan bahasa yang sopan pada kolom nama.";
   }
   return undefined;
 }
@@ -430,7 +430,7 @@ export function validateEmail(raw: string): string | undefined {
 
   const localNormalized = local.replace(/[._+-]/g, " ");
   if (containsInappropriateContent(localNormalized)) {
-    return "Mohon gunakan alamat email yang sopan dan aktif.";
+    return "Gunakan alamat email yang sopan dan aktif.";
   }
 
   return undefined;
@@ -461,7 +461,7 @@ export function validateCompany(raw: string): string | undefined {
     return "Tulis nama perusahaan atau instansi yang sebenarnya.";
   }
   if (containsInappropriateContent(value)) {
-    return "Mohon gunakan bahasa yang sopan pada kolom perusahaan.";
+    return "Gunakan bahasa yang sopan pada kolom perusahaan.";
   }
   return undefined;
 }
