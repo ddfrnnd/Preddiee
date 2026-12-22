@@ -57,8 +57,8 @@ export default function GlobalError({
                 Halaman gagal dimuat.
               </h1>
               <p className="mx-auto mt-3 max-w-[440px] text-pretty text-[14.5px] leading-[1.6] text-[#4B5872] sm:text-[15px]">
-                Terjadi gangguan tak terduga saat memuat tampilan. Coba muat
-                ulang halaman atau kembali ke beranda.
+                Halaman ini gagal dimuat karena gangguan sementara. Muat ulang
+                halaman atau kembali ke beranda.
               </p>
               {digest && (
                 <p className="mt-4 font-mono text-[11.5px] text-[#56637D]">

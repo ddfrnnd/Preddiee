@@ -31,7 +31,7 @@ export default function ErrorPage({
       variant="error"
       badge="Kendala sementara"
       title="Halaman gagal dimuat."
-      description="Terjadi gangguan sementara saat menampilkan halaman ini. Muat ulang halaman atau kembali ke beranda untuk melanjutkan."
+      description="Halaman ini gagal dimuat karena gangguan sementara. Muat ulang halaman atau kembali ke beranda."
       digest={extractDigest(error)}
       onRetry={() => retry()}
     />

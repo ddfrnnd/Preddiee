@@ -34,7 +34,7 @@ export function StatusStateView({
           <Link
             href="/"
             className="inline-flex h-11 items-center rounded-[5px] pr-2 transition-opacity duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline-[#8DA2C6]"
-            aria-label="Kembali ke beranda Preddiee"
+            aria-label="Beranda Preddiee"
           >
             <PreddieLogo size="sm" inverted />
           </Link>

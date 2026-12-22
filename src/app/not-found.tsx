@@ -15,7 +15,7 @@ export default function NotFound() {
   return (
     <StatusStateView
       variant="not-found"
-      badge="Kesalahan 404"
+      badge="Halaman tidak tersedia"
       title="Halaman tidak ditemukan."
       description="Tautan yang Anda buka mungkin sudah dipindahkan atau alamatnya keliru. Kembali ke beranda untuk melihat fitur HRIS Preddiee."
     />

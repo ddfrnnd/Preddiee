@@ -44,7 +44,7 @@ export const metadata: Metadata = {
         url: "/og-dashboard.png",
         width: 1200,
         height: 630,
-        alt: "Tampilan Dashboard Portal Admin HR Preddiee",
+        alt: "Tampilan dashboard Portal Admin HR Preddiee",
       },
     ],
   },

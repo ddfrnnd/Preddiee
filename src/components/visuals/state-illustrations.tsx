@@ -4,8 +4,7 @@ export function PageErrorIllustration({ className }: { className?: string }) {
       viewBox="0 0 360 220"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="Ilustrasi halaman gagal dimuat dengan koneksi layar yang terputus sementara"
+      aria-hidden="true"
       className={className}
     >
       {/* Subtle Architectural Blueprint Grid */}
@@ -277,8 +276,7 @@ export function NotFoundIllustration({ className }: { className?: string }) {
       viewBox="0 0 360 220"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="Ilustrasi halaman tidak ditemukan dengan slot modul kosong bertanda 404"
+      aria-hidden="true"
       className={className}
     >
       {/* Subtle Architectural Blueprint Grid */}

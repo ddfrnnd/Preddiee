@@ -23,24 +23,24 @@ const SCREEN_BY_MODULE: Record<
   overview: {
     src: "/mockups/web-dashboard.webp",
     mobileSrc: "/mockups/web-dashboard-sm.webp",
-    alt: "Tampilan asli Dashboard Portal Admin HR Preddiee dengan 534 karyawan aktif, ringkasan penggajian, tren kehadiran 30 hari, dan komposisi kehadiran hari ini",
+    alt: "Tampilan dashboard Portal Admin HR Preddiee dengan ringkasan karyawan aktif, payroll, tren kehadiran 30 hari, dan komposisi kehadiran hari ini",
   },
   absensi: {
     src: "/mockups/web-shifts.webp",
-    alt: "Tampilan asli halaman Jadwal Shift dan pengaturan absensi Portal Admin HR Preddiee",
+    alt: "Tampilan halaman jadwal shift dan pengaturan absensi di Portal Admin HR Preddiee",
   },
   prediksi: {
     src: "/mockups/web-predictions.webp",
     mobileSrc: "/mockups/web-predictions-sm.webp",
-    alt: "Tampilan asli halaman Prediksi Ketidakhadiran Portal Admin HR Preddiee dengan peta risiko departemen dan daftar karyawan",
+    alt: "Tampilan halaman prediksi ketidakhadiran di Portal Admin HR Preddiee dengan peta risiko departemen dan daftar karyawan",
   },
   payroll: {
     src: "/mockups/web-payroll.webp",
-    alt: "Tampilan asli halaman Penggajian Portal Admin HR Preddiee dengan ringkasan gaji bersih, bruto, potongan BPJS dan pajak, serta ekspor bank",
+    alt: "Tampilan halaman payroll di Portal Admin HR Preddiee dengan ringkasan gaji bersih, bruto, potongan BPJS dan pajak, serta ekspor bank",
   },
   approval: {
     src: "/mockups/web-employees.webp",
-    alt: "Tampilan asli halaman Data Karyawan Portal Admin HR Preddiee dengan daftar 1.080 karyawan, status kontrak PKWT, dan shift",
+    alt: "Tampilan halaman data karyawan di Portal Admin HR Preddiee dengan daftar karyawan, status kontrak PKWT, dan jadwal shift",
   },
 };
 
