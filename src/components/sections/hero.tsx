@@ -126,7 +126,7 @@ export function Hero() {
                 icon="arrow"
                 className="w-full sm:w-auto"
               >
-                Lihat tampilan aplikasi
+                Lihat tampilan sistem
               </ActionButton>
             </div>
           </div>

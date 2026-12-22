@@ -100,7 +100,7 @@ export function Navbar() {
         <a
           href="#"
           className="inline-flex h-11 items-center justify-self-start rounded-[5px] pr-2 transition-opacity duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline-[#8DA2C6]"
-          aria-label="Kembali ke bagian atas beranda Preddiee"
+          aria-label="Beranda Preddiee"
         >
           <PreddieLogo size="sm" inverted />
         </a>

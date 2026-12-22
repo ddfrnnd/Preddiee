@@ -16,7 +16,7 @@ const PRIORITY_TIERS = [
   {
     level: "Risiko rendah",
     dotClass: "bg-[#4CD49A]",
-    action: "Kehadiran stabil, cukup pantau berkala di dashboard.",
+    action: "Kehadiran stabil. Pantau berkala di dashboard.",
   },
   {
     level: "Risiko sedang",
@@ -43,7 +43,7 @@ export function ImpactMetrics() {
         <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[1.2fr_0.9fr] lg:gap-12">
           <ScrollReveal variant="mask-rise">
             <h2 className="text-balance text-[2rem] leading-[1.08] font-normal tracking-[-0.03em] text-white sm:text-[2.75rem] lg:text-[3rem]">
-              Prediksi ketidakhadiran AI agar shift tidak mendadak kosong.
+              Prediksi ketidakhadiran sebelum shift kosong.
             </h2>
           </ScrollReveal>
 

@@ -8,11 +8,12 @@ import {
 } from "@/components/motion/scroll-reveal";
 import { ActionButton } from "@/components/ui/action-button";
 import { DEPLOYMENT_PLANS } from "@/data/preddie";
+import { ALLOWED_DEMO_SCOPES } from "@/lib/demo-form-validation";
 import { cn } from "@/lib/utils";
 
 const PLAN_SCOPE_MAP: Record<string, string> = {
-  "core-hris": "HRIS Standar (Bisa custom)",
-  "full-predictive": "HRIS + Prediksi AI (Paket lengkap & custom)",
+  "core-hris": ALLOWED_DEMO_SCOPES[1],
+  "full-predictive": ALLOWED_DEMO_SCOPES[0],
 };
 
 export function PricingPlans() {
@@ -39,9 +40,8 @@ export function PricingPlans() {
           </ScrollReveal>
           <ScrollReveal variant="rise" delay={0.08}>
             <p className="mt-4 text-pretty text-[15.5px] leading-[1.6] text-ink-secondary">
-              Tersedia paket HRIS standar maupun paket lengkap dengan prediksi
-              ketidakhadiran AI. Keduanya dapat disesuaikan dengan aturan bisnis
-              Anda.
+              Tersedia paket HRIS Standar maupun HRIS + Prediksi AI. Keduanya
+              dapat disesuaikan dengan aturan perusahaan Anda.
             </p>
           </ScrollReveal>
         </div>

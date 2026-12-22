@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { ActionButton } from "@/components/ui/action-button";
+import { ALLOWED_DEMO_SCOPES } from "@/lib/demo-form-validation";
 import { cn } from "@/lib/utils";
 
 const EMPLOYEE_PRESETS = [50, 150, 300, 500, 1000] as const;
@@ -53,7 +54,7 @@ export function TimeSavingsCalculator() {
       window.dispatchEvent(
         new CustomEvent("preddiee:select-plan", {
           detail: {
-            scope: "HRIS + Prediksi AI (Paket lengkap & custom)",
+            scope: ALLOWED_DEMO_SCOPES[0],
             employeeCount,
             workPattern:
               workPattern === "multi-shift"
@@ -81,9 +82,8 @@ export function TimeSavingsCalculator() {
 
           <ScrollReveal variant="rise" delay={0.1}>
             <p className="max-w-[440px] text-pretty text-[15.5px] leading-[1.6] text-ink-secondary">
-              Sesuaikan jumlah karyawan dan pola kerja tim Anda untuk melihat
-              gambaran jam kerja HR yang terpangkas saat absensi dan payroll
-              berjalan otomatis.
+              Sesuaikan jumlah karyawan dan pola kerja untuk melihat estimasi
+              jam kerja HR yang dihemat setiap bulan.
             </p>
           </ScrollReveal>
         </div>
@@ -192,8 +192,8 @@ export function TimeSavingsCalculator() {
 
                 <p className="mt-3 text-[13px] leading-[1.55] text-ink-muted">
                   {workPattern === "multi-shift"
-                    ? "Cocok untuk pabrik, ritel, F&B, atau logistik dengan jadwal bergilir dan banyak lokasi absen."
-                    : "Cocok untuk perkantoran atau tim jasa dengan satu jadwal jam kerja standar."}
+                    ? "Cocok untuk pabrik, ritel, F&B, atau logistik dengan jadwal bergilir dan banyak lokasi absensi."
+                    : "Cocok untuk perkantoran atau tim jasa dengan 1 jadwal jam kerja standar."}
                 </p>
               </div>
             </div>
@@ -242,7 +242,7 @@ export function TimeSavingsCalculator() {
                       <span>{row.label}</span>
                     </span>
                     <span className="shrink-0 font-mono text-[13.5px] text-white tabular-nums">
-                      ~{row.hours} jam
+                      {row.hours} jam
                     </span>
                   </div>
                 ))}
@@ -257,7 +257,7 @@ export function TimeSavingsCalculator() {
                 icon="arrow"
                 fullWidth
               >
-                {`Jadwalkan demo untuk ${employeeCount.toLocaleString("id-ID")} karyawan`}
+                Bawa estimasi ke demo
               </ActionButton>
             </div>
           </ScrollReveal>

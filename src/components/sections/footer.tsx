@@ -9,9 +9,9 @@ export function Footer() {
           <div>
             <PreddieLogo size="md" inverted />
             <p className="mt-4 max-w-[310px] text-[14px] leading-[1.6] text-[#9FB0CC]">
-              Software HRIS Indonesia untuk absensi, shift, cuti, dan payroll,
-              dilengkapi prediksi ketidakhadiran AI dan fleksibel disesuaikan
-              dengan kebutuhan perusahaan Anda.
+              Sistem HRIS Indonesia untuk absensi, shift, cuti, dan payroll,
+              dilengkapi prediksi ketidakhadiran AI dan dapat disesuaikan dengan
+              perusahaan Anda.
             </p>
           </div>
 
@@ -71,7 +71,7 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/[0.08] pt-6 text-center text-[13px] text-[#7F92B3] sm:flex-row sm:text-left">
-          <p>© 2026 Preddiee. Semua hak dilindungi.</p>
+          <p>© 2026 Preddiee. Hak cipta dilindungi.</p>
           <p className="text-balance font-mono text-[12px] sm:text-right">
             HRIS lengkap · Prediksi ketidakhadiran AI · Bisa custom
           </p>

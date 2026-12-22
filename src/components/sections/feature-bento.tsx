@@ -34,15 +34,14 @@ export function FeatureBento() {
         <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[1.25fr_0.9fr] lg:gap-12">
           <ScrollReveal variant="mask-rise">
             <h2 className="text-balance text-[2rem] leading-[1.08] font-normal tracking-[-0.03em] text-foreground sm:text-[2.75rem] lg:text-[3rem]">
-              Semua fitur HRIS penting, plus prediksi AI dan opsi custom.
+              HRIS lengkap, prediksi AI, dan aturan custom.
             </h2>
           </ScrollReveal>
 
           <ScrollReveal variant="rise" delay={0.1}>
             <p className="max-w-[440px] text-pretty text-[15.5px] leading-[1.6] text-ink-secondary">
-              Mulai dari absensi harian, pengaturan shift, cuti, lembur, hingga
-              perhitungan payroll terhubung otomatis dalam satu sistem yang
-              mengikuti kebijakan perusahaan Anda.
+              Absensi harian, jadwal shift, cuti, lembur, dan payroll terhubung
+              otomatis mengikuti kebijakan perusahaan Anda.
             </p>
           </ScrollReveal>
         </div>

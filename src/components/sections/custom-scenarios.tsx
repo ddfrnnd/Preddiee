@@ -9,6 +9,7 @@ import {
 } from "@/components/motion/scroll-reveal";
 import { ActionButton } from "@/components/ui/action-button";
 import { CUSTOM_SCENARIOS } from "@/data/preddie";
+import { ALLOWED_DEMO_SCOPES } from "@/lib/demo-form-validation";
 import { cn } from "@/lib/utils";
 
 const SCENARIO_ICON_MAP = {
@@ -23,7 +24,7 @@ export function CustomScenarios() {
     if (typeof window !== "undefined") {
       window.dispatchEvent(
         new CustomEvent("preddiee:select-plan", {
-          detail: "Konsultasi kebutuhan custom HRIS",
+          detail: ALLOWED_DEMO_SCOPES[2],
         })
       );
     }
@@ -39,7 +40,7 @@ export function CustomScenarios() {
         <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[1.2fr_0.9fr] lg:gap-12">
           <ScrollReveal variant="mask-rise">
             <h2 className="text-balance text-[2rem] leading-[1.08] font-normal tracking-[-0.03em] text-white sm:text-[2.75rem] lg:text-[3rem]">
-              Contoh aturan kerja yang bisa dikustomisasi.
+              Aturan kerja mengikuti cara tim Anda.
             </h2>
           </ScrollReveal>
 
@@ -122,7 +123,7 @@ export function CustomScenarios() {
             icon="plus"
             className="w-full sm:w-auto"
           >
-            Diskusikan aturan custom Anda
+            Konsultasi aturan custom
           </ActionButton>
         </ScrollReveal>
       </div>

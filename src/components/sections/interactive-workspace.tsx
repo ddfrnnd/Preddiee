@@ -25,7 +25,7 @@ const ACTIVE_SCREEN_LABELS: Record<
     approval: "Data karyawan",
   },
   mobile: {
-    absensi: "Absen harian",
+    absensi: "Absensi harian",
     prediksi: "Riwayat absensi",
     payroll: "Pengumuman HR",
     approval: "Pengajuan",

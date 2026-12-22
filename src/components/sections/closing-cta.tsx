@@ -119,7 +119,7 @@ export function ClosingCta() {
             ? ` (${detail.workPattern})`
             : "";
           setTeamNote(
-            `~${detail.employeeCount.toLocaleString("id-ID")} karyawan${patternText}`
+            `Sekitar ${detail.employeeCount.toLocaleString("id-ID")} karyawan${patternText}`
           );
         }
         setSubmitted(false);
@@ -172,7 +172,7 @@ export function ClosingCta() {
     paket: string,
     estimasiTim: string
   ) =>
-    `Halo tim Preddiee,\n\nSaya ingin menjadwalkan sesi demo HRIS dengan rincian berikut:\n- Nama: ${nama}\n- Email: ${emailAktif}\n- Perusahaan/Instansi: ${perusahaan}\n- Paket diminati: ${paket}${
+    `Halo tim Preddiee,\n\nSaya ingin menjadwalkan sesi demo HRIS dengan rincian berikut:\n- Nama: ${nama}\n- Email: ${emailAktif}\n- Perusahaan / instansi: ${perusahaan}\n- Paket diminati: ${paket}${
       estimasiTim ? `\n- Perkiraan tim: ${estimasiTim}` : ""
     }\n\nTerima kasih.`;
 
@@ -311,14 +311,13 @@ export function ClosingCta() {
         <div className="mx-auto max-w-[640px] text-center">
           <ScrollReveal variant="mask-rise">
             <h2 className="text-balance text-[2.1rem] leading-[1.08] font-normal tracking-[-0.035em] text-white sm:text-[3rem]">
-              Coba langsung HRIS yang bisa menyesuaikan tim Anda.
+              Jadwalkan demo HRIS untuk tim Anda.
             </h2>
           </ScrollReveal>
           <ScrollReveal variant="rise" delay={0.08}>
             <p className="mt-4 text-pretty text-[15.5px] leading-[1.6] text-[#C4D0E5] sm:text-[16px]">
-              Jadwalkan sesi demo untuk melihat absensi, payroll PPh 21 &amp;
-              BPJS, prediksi ketidakhadiran AI, sekaligus diskusi kebutuhan
-              custom perusahaan Anda.
+              Isi data singkat di bawah. Pesan permintaan demo langsung siap
+              dikirim ke WhatsApp untuk mengatur jadwal bersama tim kami.
             </p>
           </ScrollReveal>
         </div>
@@ -354,7 +353,8 @@ export function ClosingCta() {
                   <span className="font-medium text-foreground">
                     {WHATSAPP_DISPLAY}
                   </span>
-                  . Jika WhatsApp belum terbuka otomatis, klik tombol di bawah.
+                  . Jika WhatsApp belum terbuka otomatis, pilih Buka WhatsApp di
+                  bawah.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
                   <a
@@ -403,15 +403,15 @@ export function ClosingCta() {
                     className="mx-auto mt-5 max-w-[520px] rounded-[6px] border border-[#C63951]/25 bg-[#FDECEF]/60 p-3.5 text-left"
                   >
                     <p className="text-[13px] font-medium text-[#8C1E32]">
-                      Gagal menyalin otomatis. Salin pesan di bawah secara
-                      manual atau klik &ldquo;Buka WhatsApp&rdquo;.
+                      Pesan belum bisa disalin otomatis. Salin teks di bawah
+                      atau pilih &ldquo;Buka WhatsApp&rdquo;.
                     </p>
                     <textarea
                       readOnly
                       rows={6}
                       value={summaryText}
                       onFocus={(e) => e.currentTarget.select()}
-                      aria-label="Pesan permintaan demo untuk disalin manual"
+                      aria-label="Teks pesan demo"
                       className="mt-2.5 w-full resize-none rounded-[5px] border border-brand/[0.15] bg-white p-2.5 font-mono text-[12px] leading-relaxed text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/25"
                     />
                   </div>
@@ -500,7 +500,7 @@ export function ClosingCta() {
                       htmlFor="demo-email"
                       className="mb-1.5 block text-[13px] font-medium text-foreground"
                     >
-                      Email aktif (kantor / pribadi)
+                      Email kantor atau pribadi
                     </label>
                     <input
                       ref={emailInputRef}
@@ -611,7 +611,7 @@ export function ClosingCta() {
                       onClick={() => setTeamNote("")}
                       className="inline-flex min-h-8 items-center rounded-[4px] px-2 text-[12px] font-medium text-ink-muted transition-colors hover:bg-brand/[0.08] hover:text-foreground"
                     >
-                      Hapus
+                      Hapus perkiraan
                     </button>
                   </div>
                 )}
@@ -628,7 +628,7 @@ export function ClosingCta() {
                     icon="arrow"
                     className="w-full sm:w-auto"
                   >
-                    Lanjutkan ke WhatsApp
+                    Kirim lewat WhatsApp
                   </ActionButton>
                 </div>
             </m.form>

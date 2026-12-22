@@ -30,7 +30,7 @@ export function ComparisonTrust() {
         <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[1.2fr_0.9fr] lg:gap-12">
           <ScrollReveal variant="mask-rise">
             <h2 className="text-balance text-[2rem] leading-[1.08] font-normal tracking-[-0.03em] text-foreground sm:text-[2.75rem] lg:text-[3rem]">
-              Kenapa memilih Preddiee dibanding HRIS biasa?
+              Mengapa Preddiee, bukan HRIS pada umumnya?
             </h2>
           </ScrollReveal>
 
@@ -111,7 +111,7 @@ export function ComparisonTrust() {
                     </span>
                     <p>
                       <span className="font-medium text-ink-muted">
-                        HRIS biasa:{" "}
+                        HRIS pada umumnya:{" "}
                       </span>
                       {row.standardHris}
                     </p>
